@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+  <title>修改密码 - {$sys_name}</title>
+  <link href="favicon.ico" rel="shortcut icon" type="image/x-icon">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-touch-fullscreen" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="lib/bootstrap-5.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.min.css">
+</head>
+  
+<body>
+<div class="container-fluid">
+  
+  <div class="row">
+    
+    <div class="col-lg-12">
+      <div class="card">
+        <header class="card-header"><div class="card-title">修改密码</div></header>
+        <div class="card-body">
+
+          <form method="post" action="#!" id="form" rel-action="form" rel-before="vail.test()">
+            <div class="mb-3">
+              <label for="old-password">旧密码</label>
+              <input type="password" class="form-control" name="old_pwd" id="old-password" placeholder="输入账号的旧密码" dataType="Require" msg="请输入账号的旧密码">
+            </div>
+            <div class="mb-3">
+              <label for="new-password">新密码</label>
+              <input type="password" class="form-control" name="password" id="new-password" placeholder="输入账号的新密码" dataType="Require" msg="请输入账号的新密码">
+            </div>
+            <div class="mb-3">
+              <label for="pwd">确认新密码</label>
+              <input type="password" class="form-control" name="pwd" id="pwd" placeholder="请输入确认新密码" dataType="Repeat" to="password" msg="两次输入的密码不一致">
+            </div>
+            <button type="submit" class="btn btn-primary">修改密码</button>
+          </form>
+          
+        </div>
+      </div>
+    </div>
+        
+  </div>
+  
+</div>
+<script src="js/jquery.min.js"></script>
+<script src="lib/layer/layer.js"></script>
+<script src="js/jquery.form.min.js"></script>
+<script src="js/comm.js"></script>
+<script src="js/validate_jquery.js"></script>
+<script>
+    //重置 用于表单提交成功的提示处理
+    function successCallback(msg, data) {
+        success_msg(msg, data, function () {
+            close_win(function () {
+                if (data._url != undefined) {
+                    topIfrGo(data._url)
+                }
+            })
+        })
+    }
+    var vail = $('#form').validate_form([],2);
+    //vail.test() 验证是否通过
+</script>
+</body>
+</html>

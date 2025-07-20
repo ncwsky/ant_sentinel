@@ -1,0 +1,13 @@
+{
+    "name": "myphps/my",
+    "type": "project",
+    "description": "myphp框架",
+    "license": "MIT",
+    "keywords": ["myphp"],
+    "homepage": "https://github.com/ncwsky/my",
+    "minimum-stability": "dev",
+    "require": {
+        "myphps/my-php-srv": "^4.0",
+        "workerman/crontab": "dev-main"
+    }
+}

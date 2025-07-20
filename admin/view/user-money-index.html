@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+<title>列表 - {$sys_name}</title>
+<link href="favicon.ico" rel="shortcut icon" type="image/x-icon">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-touch-fullscreen" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="css/materialdesignicons.min.css">
+<link rel="stylesheet" href="lib/bootstrap-5.1.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.min.css">
+  <script src="../../../web/lib/laydate/init.js"></script>
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <form>
+          <input type="hidden" name="size" value="{$pages['size']}">
+          <div class="m-3">
+          <div class="row row-cols-lg-auto g-1 align-items-center">
+            <div class="col-12">
+              <input class="form-control" type="text" name="uid" placeholder="用户ID.." value="<?=$_GET['uid']??''?>">
+            </div>
+            <div class="col-12">
+              <input type="text" class="form-control laydate" value="<?=$_GET['start']??''?>" name="start" autocomplete="off">
+            </div>
+            <div class="col-12">
+              <input type="text" class="form-control laydate" value="<?=$_GET['end']??''?>" name="end" autocomplete="off">
+            </div>
+            <div class="col-12 me-2">
+              <button class="btn btn-default" type="submit"><i class="mdi mdi-magnify"></i> 搜索</button>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-info" type="submit" name="export" value="1"><i class="mdi mdi-microsoft-excel"></i> 导出</button>
+              <?php if($hasExportList):?><a href="<?=$exportUrl?>" class="btn btn-success" rel-action="open" rel-title="导出下载列表" rel-width="900px" rel-height="450px">导出下载列表</a><?php endif;?>
+            </div>
+          </div>
+        </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <table class="table table-bordered table-hover table-vertical">
+            <thead>
+            <tr>
+              <th>用户ID</th>
+              <th>记录时间</th>
+              <th>发生金额</th>
+              <th>当前余额</th>
+              <th>说明</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!--{list $ret $r}-->
+            <tr>
+              <td>{$r['uid']}</td>
+              <td>{$r['ctime']}</td>
+              <td>{$r['money']}</td>
+              <td>{$r['curr_money']}</td>
+              <td>{$r['des']}</td>
+            </tr>
+            <!--{/list}-->
+            </tbody>
+          </table>
+
+          {include:endListPage.html}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{include:endJs.html}
+{include:endListJs.html}
+<script src="lib/laydate/laydate.js"></script>
+<script src="lib/laydate/init.js"></script>
+<script>
+
+</script>
+</body>
+</html>

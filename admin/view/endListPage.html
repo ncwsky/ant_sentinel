@@ -1,0 +1,24 @@
+<ul class="pagination" data-page="{$pages['cPage']}">
+  <li class="page-item"><a class="page-link" href="{$pages['first']}">首页</a></li>
+  <li class="page-item"><a class="page-link" href="<?=$pages['prev']?>">上一页</a></li>
+  {list $pages['pNum']}
+  <li class="page-item"><a class="page-link" href="{$val}">{$key}</a></li></li>
+  {/list}
+  <li class="page-item"><a class="page-link" href="{$pages['next']}">下一页</a></li>
+  <li class="page-item"><a class="page-link" href="{$pages['last']}">尾页</a></li>
+  <li class="page-item"><a class="page-link text-dark">{$pages['pCount']}页 / {$pages['total']}条</a></li>
+  <li>
+    <div class="input-group">
+      <select class="form-select form-select-sm" id="size" rel-url="{$pages['curr']}">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="10">10</option>
+        <option value="25">25</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+        <option value="200">200</option>
+      </select>
+      <span class="input-group-text">条/页</span>
+    </div><!-- <?=toJson($pages)?> -->
+  </li>
+</ul>

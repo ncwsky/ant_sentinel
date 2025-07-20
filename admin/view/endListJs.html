@@ -1,0 +1,29 @@
+<script>
+    //分页
+    autoSelect("size","{$pages['size']}")
+    $('#size').change(function () {
+        var relUrl = $(this).attr('rel-url');
+        var size = $(this).val();
+        // 判断 URL 中是否已经存在 size 参数
+        if (relUrl.indexOf('size=') !== -1) {
+            window.location.href = relUrl.replace(/size=[^&]+/, 'size=' + size);
+        } else {
+            window.location.href = relUrl + '&size=' + size;
+        }
+    })
+    $('.pagination').find('a').each(function () {
+        if ($(this).text() == $('.pagination').data("page")) {
+            $(this).parent().addClass('active');
+        } else if ($(this).attr('href') == 'javascript:') {
+            $(this).parent().addClass('disabled');
+        }
+    });
+    // 复选框全选
+    $(document).on('change', '#check-all', function () {
+        if ($boxname = $(this).data('name')) {
+            $(this).closest('table').find("input[name='" + $boxname + "']").prop('checked', $(this).prop("checked"));
+        } else {
+            $(this).closest('table').find(".form-check input[type='checkbox']").prop('checked', $(this).prop("checked"));
+        }
+    });
+</script>

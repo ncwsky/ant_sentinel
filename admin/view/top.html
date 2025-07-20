@@ -1,0 +1,121 @@
+<!--头部导航-->
+<ul class="bsa-header">
+    <!--   移动端侧边栏toggler(不可删除) -->
+    <li>
+        <div class="bsa-nav-item bsa-mobile-sidebar-toggler-item">
+            <i class="bi bi-list"></i>
+        </div>
+    </li>
+
+    <!--  空白占位符(可以让.bsa-header-item左右分布)   -->
+    <li class="bsa-spacer"></li>
+    <!--  移动端显示的搜索按钮(和搜索框是配套使用)      -->
+    <li>
+        <div class="bsa-nav-item bsa-mobile-search-toggler-item">
+            <i class="bi bi-search"></i>
+        </div>
+    </li>
+
+    <!--    用户信息    -->
+    <li class="dropdown">
+        <div class="bsa-nav-item" data-bs-toggle="dropdown">
+            <div class="d-flex align-items-center mb-2">
+                <img src="https://temp.im/120x120" class="bsa-height-40 bsa-width-40 rounded-circle" alt="用户头像">
+                <div class="flex-shrink-0 ms-2 bsa-max-width-150 bsa-user-details">
+                    <div class="bsa-font-15 bsa-ellipsis"><?=cookie('adminName')?></div>
+                    <div class="bsa-font-13 bsa-ellipsis"><?=cookie('adminRoleName')?></div>
+                </div>
+            </div>
+        </div>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <!--
+            <li><a class="dropdown-item" href="javascript:"><i class="bi bi-person me-2"></i>个人资料</a></li>
+            <li><a class="dropdown-item" href="javascript:"><i class="bi bi-gear me-2"></i>设置</a></li>
+            <li>
+                <div class="dropdown-divider"></div>
+            </li>-->
+            <li><a class="dropdown-item" href="<?=U('admin/index/logout')?>"><i class="bi bi-box-arrow-right me-2"></i>退出登录</a>
+            </li>
+        </ul>
+    </li>
+</ul>
+<!--调色板-->
+<div class="bsa-switcher">
+    <div class="bsa-switcher-toggler-btn">
+        <div class="bsa-switcher-toggler-icon">
+            <i class="bi bi-gear"></i>
+        </div>
+    </div>
+    <div class="bsa-switcher-header">
+        <h5 class="bsa-switcher-header-title">自定义主题</h5>
+        <button type="button" class="btn-close text-reset bsa-switcher-toggler-btn"></button>
+    </div>
+    <div class="bsa-switcher-body">
+        <div class="row row-cols-1 g-4">
+            <div class="col">
+                <h6>头部颜色</h6>
+                <hr>
+                <div class="bsa-headercolor-wrap">
+                    <div class="row row-cols-auto g-3">
+                        <div class="col">
+                            <div class="headercolor0"></div>
+                        </div>
+                        <div class="col">
+                            <div class="headercolor1"></div>
+                        </div>
+                        <div class="col">
+                            <div class="headercolor2"></div>
+                        </div>
+                        <div class="col">
+                            <div class="headercolor3"></div>
+                        </div>
+                        <div class="col">
+                            <div class="headercolor4"></div>
+                        </div>
+                        <div class="col">
+                            <div class="headercolor5"></div>
+                        </div>
+                        <div class="col">
+                            <div class="headercolor6"></div>
+                        </div>
+                        <div class="col">
+                            <div class="headercolor7"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <h6>侧边栏颜色</h6>
+                <hr>
+                <div class="bsa-sidebarcolor-wrap">
+                    <div class="row row-cols-auto g-3">
+                        <div class="col">
+                            <div class="sidebarcolor0"></div>
+                        </div>
+                        <div class="col">
+                            <div class="sidebarcolor1"></div>
+                        </div>
+                        <div class="col">
+                            <div class="sidebarcolor2"></div>
+                        </div>
+                        <div class="col">
+                            <div class="sidebarcolor3"></div>
+                        </div>
+                        <div class="col">
+                            <div class="sidebarcolor4"></div>
+                        </div>
+                        <div class="col">
+                            <div class="sidebarcolor5"></div>
+                        </div>
+                        <div class="col">
+                            <div class="sidebarcolor6"></div>
+                        </div>
+                        <div class="col">
+                            <div class="sidebarcolor7"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

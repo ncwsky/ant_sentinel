@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <link rel="stylesheet" href="lib/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/css/bootstrap-admin.min.css">
+    <title>常见问题列表 - 后台管理</title>
+</head>
+<body>
+
+{include:top.html}
+
+{include:left.html}
+
+<!--内容区域-->
+<div class="bsa-main-wrapper">
+    <div class="bsa-main-content p-3">
+        <!-- 内容都应该被包裹在此-->
+        <form action="">
+            <div class="row">
+                <div class="col-auto pe-1">
+                    <a class="btn btn-outline-info" href="<?=U('admin/faq/item')?>" role="button">添加常见问题</a>
+                </div>
+                <div class="col-auto pe-1">
+                    <input type="text" class="form-control" value="<?=$_GET['name']??''?>" name="name" placeholder="标题" autocomplete="off">
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary me-2">筛选</button>
+                    <button type="button" class="btn btn-dark" onclick="history.go(-1)">返回</button>
+                </div>
+            </div>
+        </form>
+        <hr>
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>标题</th>
+                    <th>添加时间</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach($ret as $r):?>
+                <tr>
+                    <td><?=$r['id']?></td>
+                    <td><?=$r['title']?></td>
+                    <td><?=$r['ctime']?></td>
+                    <td><span class="badge {?$statusBg[$r['status']]}"><?=\common\model\Faq::$statusMap[$r['status']]?></span></td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <a href="<?=U('admin/faq/item?id='.$r['id'])?>" class="btn btn-sm btn-outline-dark me-2">修改</a>
+
+                            <a href="<?=U('admin/faq/top?id='.$r['id'])?>" rel-action="del" rel-msg="你确定要置顶此信息" class="btn btn-sm btn-outline-danger me-2">置顶</a>
+
+                            {if $r['status']}
+                            <a href="<?=U('admin/faq/status?status=0&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要禁用此信息" class="btn btn-sm btn-outline-danger">禁用</a>
+                            {else}
+                            <a href="<?=U('admin/faq/status?status=1&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要启用此信息" class="btn btn-sm btn-outline-dark">启用</a>
+                            {/if}
+                        </div>
+                    </td>
+                </tr>
+                <?php endforeach;?>
+                </tbody>
+            </table>
+        </div>
+
+        <nav aria-label="Page navigation example">
+            <ul class="pagination  justify-content-center">
+                <li class="page-item">
+                    <a class="page-link" href="<?=$pages['first']?>">
+                        <span aria-hidden="true">首页</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="<?=$pages['prev']?>" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+                {list $pages['pNum']}
+                <li class="page-item <?=$key==$pages['cPage']?'active':''?>"><a class="page-link" href="<?=$val?>"><?=$key?></a></li>
+                {/list}
+                <li class="page-item">
+                    <a class="page-link" href="<?=$pages['next']?>" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="<?=$pages['last']?>">
+                        <span aria-hidden="true">尾页</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link text-dark">{$pages['pCount']}页 / {$pages['total']}条</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+{include:endJs.html}
+<script src="static/js/jquery.cxselect.js"></script>
+<script>
+
+</script>
+
+</body>
+</html>

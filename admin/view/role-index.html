@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+<title>列表 - {$sys_name}</title>
+<link href="favicon.ico" rel="shortcut icon" type="image/x-icon">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-touch-fullscreen" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="css/materialdesignicons.min.css">
+<link rel="stylesheet" href="lib/bootstrap-5.1.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <form>
+          <div class="m-3">
+          <div class="row row-cols-lg-auto g-1 align-items-center">
+            <div class="col-12">
+              <a class="btn btn-primary" href="{*U('admin/role/role')}"><i class="mdi mdi-plus"></i> 新增</a>
+            </div>
+          </div>
+        </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <table class="table table-bordered table-hover table-vertical">
+            <thead>
+            <tr>
+              <th>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="check-all">
+                  <label class="form-check-label" for="check-all"></label>
+                </div>
+              </th>
+              <th>ID</th>
+              <th>级别值</th>
+              <th>角色名称</th>
+              <th>描述</th>
+              <td>创建时间</td>
+              <td>状态</td>
+              <td>操作</td>
+            </tr>
+            </thead>
+            <tbody>
+            <!--{list $ret $r}-->
+            <tr>
+              <td>
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input ids" name="ids[]" value="{$r['id']}" id="ids-{$r['id']}">
+                  <label class="form-check-label" for="ids-{$r['id']}"></label>
+                </div>
+              </td>
+              <td>{$r['id']}</td>
+              <td>{$r['rank']}</td>
+              <td>{$r['name']}</td>
+              <td>{$r['des']}</td>
+              <td>{$r['ctime']}</td>
+              <td><span class="badge {?$statusBg[$r['status']]}"><?=\admin\model\Admin::$statusMap[$r['status']]?></span></td>
+              <td>
+                {if $r['id']!==\admin\model\Role::INIT_ROLE_ID}
+                <div class="btn-group btn-group-sm">
+                  <a class="btn btn-default me-1" href="{*U('admin/role/role?id='.$r['id'])}" data-toggle="tooltip" title="编辑"><i class="mdi mdi-pencil me-1"></i></a>
+                  <a class="btn btn-warning me-1" href="<?=U('admin/role/del?id='.$r['id'])?>" data-toggle="tooltip" title="删除" rel-action="del" rel-msg="你确定要删除此角色"><i class="mdi mdi-window-close"></i></a>
+                  {if $r['status']}
+                  <a class="btn btn-sm btn-secondary" href="<?=U('admin/role/status?status=0&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要禁用角色">禁用</a>
+                  {else}
+                  <a class="btn btn-sm btn-info" href="<?=U('admin/role/status?status=1&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要启用角色">启用</a>
+                  {/if}
+                </div>
+                {/if}
+              </td>
+            </tr>
+            <!--{/list}-->
+            </tbody>
+          </table>
+
+          {include:endListPage.html}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{include:endJs.html}
+{include:endListJs.html}
+<script>
+
+</script>
+</body>
+</html>

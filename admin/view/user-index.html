@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+<title>列表 - {$sys_name}</title>
+<link href="favicon.ico" rel="shortcut icon" type="image/x-icon">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-touch-fullscreen" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="css/materialdesignicons.min.css">
+<link rel="stylesheet" href="lib/bootstrap-5.1.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card">
+        <form>
+          <input type="hidden" name="size" value="{$pages['size']}">
+          <div class="m-3">
+          <div class="row row-cols-lg-auto g-1 align-items-center">
+            <div class="col-12">
+              <input class="form-control" type="text" name="uid" placeholder="用户ID.." value="{?$_GET['uid']}">
+            </div>
+            <div class="col-12">
+              <input class="form-control" type="text" name="phone" placeholder="请输入手机号.." value="{?$_GET['phone']}">
+            </div>
+            <div class="col-12">
+              <select class="form-select" name="vip">
+                <option value="">VIP等级</option>
+                <option value="0">无</option>
+                {list \user\model\User::$vipMap}
+                <option value="{$key}">{$val}</option>
+                {/list}
+              </select>
+            </div>
+            <div class="col-12">
+              <select name="status" class="form-select" id="status">
+                <option value="">状态</option>
+                <option value="1">正常</option>
+                <option value="0">禁用</option>
+              </select>
+            </div>
+            <div class="col-12 me-2">
+              <button class="btn btn-default" type="submit"><i class="mdi mdi-magnify"></i> 搜索</button>
+            </div>
+            <div class="col-12">
+              <a class="btn btn-primary" href="{*U('admin/user/new')}"><i class="mdi mdi-plus"></i> 新增</a>
+            </div>
+          </div>
+        </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-12">
+      <div class="card">
+        <div class="card-body">
+          <table class="table table-bordered table-hover table-vertical">
+            <thead>
+            <tr>
+              <th>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="check-all">
+                  <label class="form-check-label" for="check-all"></label>
+                </div>
+              </th>
+              <th>UID</th>
+              <th>昵称</th>
+              <th>性别</th>
+              <th>生日</th>
+              <th>手机号</th>
+              <th>余额</th>
+              <th>VIP</th>
+              <th>VIP到期时间</th>
+              <th>最后登陆IP</th>
+              <th>最后登陆时间</th>
+              <th>创建时间</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!--{list $ret $r}-->
+            <tr>
+              <td>
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input ids" name="ids[]" value="{$r['id']}" id="ids-{$r['id']}">
+                  <label class="form-check-label" for="ids-{$r['id']}"></label>
+                </div>
+              </td>
+              <td>{$r['id']}</td>
+              <td><a data-toggle="tooltip" class="link-secondary" title="用户详情" href="<?=U('admin/user/view?id='.$r['id'])?>"><img src="{*myphp::get('app_res_path')}<?=$r['face']?:'/images/users/avatar.jpg'?>" class="avatar-sm rounded-circle me-2">{$r['nickname']}</a></td>
+              <td>{$r['sex']}</td>
+              <td>{$r['birth']}</td>
+              <td>{$r['phone']}</td>
+              <td>{$r['balance']}</td>
+              <td><?=\user\model\User::$vipMap[$r['vip']]??'无'?></td>
+              <td><?=$r['vip_exp']?date("Y-m-d H:i:s",$r['vip_exp']):'无'?></td>
+              <td>{$r['login_ip']}</td>
+              <td><a class="login-info link-secondary" data-toggle="tooltip"  title="登录记录" href="javascript:" rel-id="<?=$r['id']?>"><u>{$r['login_time']}</u></a></td>
+              <td>{$r['ctime']}</td>
+              <td>
+                {if $r['status']}
+                <a data-toggle="tooltip" title="点击禁用" href="<?=U('admin/user/status?status=0&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要禁用账户">
+                  <span class="badge bg-success">正常</span>
+                </a>
+                {else}
+                <a data-toggle="tooltip" title="点击启用" href="<?=U('admin/user/status?status=1&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要启用账户"><span class="badge bg-secondary">禁用</span></a>
+                {/if}
+              </td>
+              <td>
+                <div class="btn-group btn-group-sm">
+                  <a class="btn btn-secondary me-1" href="<?=U('admin/user-login/index?uid='.$r['id'])?>">登录关联</a>
+
+                  <a class="btn btn-default me-1" href="{*U('admin/user/user?id='.$r['id'])}" data-toggle="tooltip" title="编辑"><i class="mdi mdi-pencil me-1"></i></a>
+                  <a class="btn btn-warning me-1" href="<?=U('admin/user/del?id='.$r['id'])?>" data-toggle="tooltip" title="删除" rel-action="del" rel-msg="你确定要删除此账户"><i class="mdi mdi-window-close"></i></a>
+                </div>
+              </td>
+            </tr>
+            <!--{/list}-->
+            </tbody>
+          </table>
+
+          {include:endListPage.html}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="loginLogModal" tabindex="-1" aria-labelledby="loginLogModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginLogModalLabel">查询登录情况</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="login_log" style="padding-bottom: 0">
+          登录客户端时间：<span id="login_time">2022年11月24日17:08:38</span><br>
+          登录设备：<span id="device"></span><br>
+          登录IP：<span id="ip"></span><br>
+          <hr>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button hidden id="targetClick" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#loginLogModal">登录情况</button>
+</div>
+
+{include:endJs.html}
+{include:endListJs.html}
+<script>
+    //表单
+    autoSelect('status',"<?=$_GET['status']??''?>")
+    //登录记录
+    $('a.login-info').click(function(){
+        var index = layer.load(1); //0代表加载的风格，支持0-2
+        $.getJSON("<?=U('admin/user/login-info')?>", {id:$(this).attr('rel-id')}, function(json){
+            layer.close(index);
+            var html = '';
+            for(i in json.data){
+                html += `登录客户端时间：<span>${json.data[i].ctime}</span><br>
+          登录设备：<span>${json.data[i].device}</span><br>
+          登录IP：<span>${json.data[i].ip}</span><br><br>`
+            }
+            $('#login_log').html(html?html:'暂无登录记录<br><br>');
+            $("#targetClick").trigger('click');
+        });
+        return false;
+    });
+</script>
+</body>
+</html>

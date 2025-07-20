@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <link rel="stylesheet" href="lib/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/css/bootstrap-admin.min.css">
+    <title>订单 - 后台管理</title>
+</head>
+<body>
+
+{include:top.html}
+
+{include:left.html}
+
+<!--内容区域-->
+<div class="bsa-main-wrapper">
+    <div class="bsa-main-content p-3">
+        <!-- 内容都应该被包裹在此-->
+        <form action="">
+            <div class="row">
+                <div class="col-md-2 pe-1">
+                    <input type="text" class="form-control" value="<?=$_GET['sn']??''?>" name="sn" placeholder="订单号" autocomplete="off">
+                </div>
+                <div class="col-sm  pe-1">
+                    <input type="text" class="form-control" value="<?=$_GET['uid']??''?>" name="uid" placeholder="下单人UID" autocomplete="off">
+                </div>
+                <div class="col-sm pe-1">
+                    <input type="text" class="form-control" value="<?=$_GET['res_uid']??''?>" name="res_uid" placeholder="资源UID" autocomplete="off">
+                </div>
+                <div class="col-sm pe-1">
+                    <select class="form-select" name="status">
+                        <option value="">订单状态</option>
+                        {list \common\model\Order::$statusMap}
+                        <option value="{$key}">{$val}</option>
+                        {/list}
+                    </select>
+                </div>
+                <div class="col-auto pe-1">
+                    <input type="text" class="form-control laydate" value="<?=$_GET['start']??''?>" name="start" autocomplete="off">
+                </div>
+                <div class="col-auto pe-1">
+                    <input type="text" class="form-control laydate" value="<?=$_GET['end']??''?>" name="end" autocomplete="off">
+                </div>
+
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">筛选</button>
+                    <button hidden type="submit" name="export" value="1" class="btn btn-info ms-3">导出</button>
+                </div>
+            </div>
+        </form>
+        <hr>
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead>
+                <tr>
+                    <th>订单号</th>
+                    <th>下单人ID</th>
+                    <th>下单时间</th>
+                    <th>支付时间</th>
+                    <th>资源人ID</th>
+                    <th>订单状态</th>
+                    <th>应付金额</th>
+                    <th>支付金额</th>
+                    <th>优惠金额</th>
+                    <th>退单金额</th>
+                    <th>操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach($ret as $r):?>
+                <tr>
+                    <td><?=$r['order_sn']?></td>
+                    <td><?=$r['uid']?></td>
+                    <td><?=$r['ctime']?></td>
+                    <td><?=$r['pay_time']?date("Y-m-d H:i:s", $r['pay_time']):'-'?></td>
+                    <td><?=$r['res_uid']?></td>
+                    <td><span class="badge {?$statusBg[$r['status']]}"><?=\common\model\Order::$statusMap[$r['status']]?></span></td>
+                    <td><?=$r['money']?></td>
+                    <td><?=$r['pay_money']?></td>
+                    <td><?=round($r['money']-$r['pay_money'],2)?></td>
+                    <td><?=$r['refund_money']?></td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <a href="<?=U('admin/order/refund?order_sn='.$r['order_sn'].'&money='.$r['pay_money'].'&des=人工退款')?>" rel-action="del" rel-msg="你确定进行退款" class="btn btn-sm btn-light"><i class="bi bi-lightning"></i>退款</a>
+                        </div>
+                    </td>
+                </tr>
+                <?php endforeach;?>
+                </tbody>
+            </table>
+        </div>
+
+        <nav aria-label="Page navigation example">
+            <ul class="pagination  justify-content-center">
+                <li class="page-item">
+                    <a class="page-link" href="<?=$pages['first']?>">
+                        <span aria-hidden="true">首页</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="<?=$pages['prev']?>" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+                {list $pages['pNum']}
+                <li class="page-item <?=$key==$pages['cPage']?'active':''?>"><a class="page-link" href="<?=$val?>"><?=$key?></a></li>
+                {/list}
+                <li class="page-item">
+                    <a class="page-link" href="<?=$pages['next']?>" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="<?=$pages['last']?>">
+                        <span aria-hidden="true">尾页</span>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link text-dark">{$pages['pCount']}页 / {$pages['total']}条</a>
+                </li>
+            </ul>
+        </nav>
+        <!-- 内容都应 end-->
+    </div>
+</div>
+
+{include:endJs.html}
+<script>
+autoSelect('status',"<?=$_GET['status']??''?>")
+</script>
+
+</body>
+</html>

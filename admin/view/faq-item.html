@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <link rel="stylesheet" href="lib/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/css/bootstrap-admin.min.css">
+    <title>常见问题 - 后台管理</title>
+</head>
+<body>
+
+{include:top.html}
+
+{include:left.html}
+
+<!--内容区域-->
+<div class="bsa-main-wrapper">
+    <div class="bsa-main-content p-3">
+        <!-- 内容都应该被包裹在此-->
+        <div class="card-body p-4">
+            <h5 class="card-title">详细</h5>
+            <hr>
+            <form action="<?=U('admin/faq/item')?>" method="post" id="form">
+                <input type="hidden" name="id" value="<?=$ret['id']??0?>">
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">标题</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" name="title" value="<?=$ret['title']??''?>">
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">内容</label>
+                    <div class="col-sm-10">
+                        <textarea type="text" rows="10" class="form-control" name="content"><?=$ret['content']??''?></textarea>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label"></label>
+                    <div class="col-sm-10">
+                        <button type="submit" class="btn btn-primary me-4">保存</button>
+                        <button type="button" onclick="history.go(-1)" class="btn btn-dark">返回</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- 内容都应 end-->
+    </div>
+</div>
+
+{include:endJs.html}
+<script src="static/js/validate_jquery.js"></script>
+<script>
+</script>
+
+</body>
+</html>
