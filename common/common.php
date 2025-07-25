@@ -61,19 +61,21 @@ function retryErrLimitIp(string $name, ?bool $record = true, ?string &$errMsg = 
     $ip = \myphp\Helper::getIp();
     #$allowTimes = 6;
     #$limitMinute = 10;
+    //兼容处理 未配置redis时使用文件缓存处理
+    $cache = GetC('redis') ? redis() : getCache();
     $retryLimitKey = '_retry.' . $name . '.Limit:' . $ip;
     if ($record === null) {
-        redis()->del($retryLimitKey); //清除
+        $cache->del($retryLimitKey); //清除
         return true;
     }
-    $errTimes = (int)redis()->get($retryLimitKey);
+    $errTimes = (int)$cache->get($retryLimitKey);
     if ($record) {
-        redis()->incr($retryLimitKey);
-        redis()->expire($retryLimitKey, $limitMinute * 60);
+        $cache->incr($retryLimitKey);
+        $cache->expire($retryLimitKey, $limitMinute * 60);
         $errMsg = "还可以重试" . ($allowTimes - $errTimes - 1) . "次";
     } else {
         if ($errTimes >= $allowTimes) {
-            $limitMinute = ceil(intval(redis()->ttl($retryLimitKey)) / 60);
+            $limitMinute = ceil(intval($cache->ttl($retryLimitKey)) / 60);
             $errMsg = "错误次数超过" . $allowTimes . "次，请" . $limitMinute . "分钟后重试！";
             return false;
         }
