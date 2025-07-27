@@ -25,7 +25,7 @@
           <div class="m-3">
           <div class="row row-cols-lg-auto g-1 align-items-center">
             <div class="col-12">
-              <input class="form-control" type="text" name="uid" placeholder="用户ID.." value="<?=$_GET['uid']??''?>">
+              <input class="form-control" type="text" name="a_id" placeholder="任务ID.." value="<?=$_GET['a_id']??''?>">
             </div>
             <div class="col-12">
               <input type="text" class="form-control laydate" value="<?=$_GET['start']??''?>" name="start" autocomplete="off">
@@ -52,21 +52,19 @@
           <table class="table table-bordered table-hover table-vertical">
             <thead>
             <tr>
-              <th>用户ID</th>
+              <th>任务ID</th>
+              <th>任务名称</th>
               <th>记录时间</th>
-              <th>发生金额</th>
-              <th>当前余额</th>
-              <th>说明</th>
+              <th>执行结果</th>
             </tr>
             </thead>
             <tbody>
             <!--{list $ret $r}-->
             <tr>
-              <td>{$r['uid']}</td>
-              <td>{$r['ctime']}</td>
-              <td>{$r['money']}</td>
-              <td>{$r['curr_money']}</td>
-              <td>{$r['des']}</td>
+              <td>{$r['a_id']}</td>
+              <td>{$r['name']}</td>
+              <td>{*date('Y-m-d H:i:s',$r['ctime'])}</td>
+              <td>{$r['content']}</td>
             </tr>
             <!--{/list}-->
             </tbody>
