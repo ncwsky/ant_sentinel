@@ -2,13 +2,14 @@
 
 namespace admin\control;
 
+use common\model\AntLog;
 use common\model\Order;
 use admin\common\OutExcel;
 use user\model\UserMoney;
 use myphp\Helper;
 use myphp\Request;
 
-class UserMoneyAct extends Base
+class AntLogAct extends Base
 {
     public function index()
     {
@@ -26,22 +27,21 @@ class UserMoneyAct extends Base
             return Helper::outMsg('1:已发出excel生成指令，请稍后通过【导出下载列表】点击下载！', '', '', 3);
         }
 
-        $query = UserMoney::createQuery($_GET);
+        $query = AntLog::createQuery($_GET);
         $total = $query->count();
         $size = Q('size%d{1,200}', 30);
         $page = Q('page%d{1,}', 1);
         $offset = Helper::getOffset($page, $size);
-        $query->fields('id,uid,money,curr_money,ctime,des');
+        $query->fields('id,a_id,name,content,ctime');
 
         if ($export) {
             $ret = $query->order("ctime desc")->all();
             ini_set('memory_limit', '2048M');
             $headers = [
-                ['name' => '会员ID', 'width' => 30, 'key' => 'uid'],
-                ['name' => '记录时间', 'width' => 10, 'key' => 'ctime'],
-                ['name' => '发生金额', 'width' => 10, 'key' => 'money'],
-                ['name' => '当前余额', 'width' => 20, 'key' => 'curr_money'],
-                ['name' => '说明', 'width' => 10, 'key' => 'des'],
+                ['name' => '任务ID', 'width' => 10, 'key' => 'uid'],
+                ['name' => '任务名称', 'width' => 30, 'key' => 'name'],
+                ['name' => '记录时间', 'width' => 15, 'key' => function($item){return date('Y-m-d H:i:s', $item['ctime']);}],
+                ['name' => '执行结果', 'width' => 100, 'key' => 'content'],
             ];
             OutExcel::$csv = true;
             //脚本模式下 指定生成文件名
@@ -58,7 +58,7 @@ class UserMoneyAct extends Base
             $ret = $query->order("ctime desc")->limit($offset)->all();
         }
 
-        return $this->fetch('user-money-index.html', [
+        return $this->fetch('ant-log-index.html', [
             'ret' => $ret,
             'pages' => Helper::initPage($total, '', $page, $size),
             'hasExportList' => OutExcel::hasExportList(session('adminId'), Request::pathInfo()), #是否有正导出或可下载的列表
