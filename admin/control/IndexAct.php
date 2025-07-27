@@ -46,11 +46,8 @@ class IndexAct extends Base
     public function main()
     {
         $last15Day = time() - 15 * 86400;
-        //最近15天收入统计
-        $orderCount = OrderList::fields("DATE_FORMAT(ctime,'%Y%m%d') ymd,count(*) num,sum(money) total")->idx('ymd')->where("status>0 and ctime>='" . date("Y-m-d", $last15Day) . "'")->all();
-        //上月总收入统计
-        $orderLastMonthCount = OrderList::fields("count(*) num,sum(money) total")->where("status>0 and ctime>='" . date("Y-m-01", strtotime('-1 month')) . "' and ctime<'" . date("Y-m-01") . "'")->one();
 
+        $orderCount = [];
         $time = time();
         for ($day = 14; $day >= 0; $day--) {
             $ymd = date("Ymd", $time - $day * 86400);
@@ -80,7 +77,7 @@ class IndexAct extends Base
             'ymdOrder' => $ymdOrder,
             'yesOrder' => $yesOrder,
             'chart' => $chart,
-            'o_last_month' => $orderLastMonthCount
+            'o_last_month' => 0
         ]);
     }
 

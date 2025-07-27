@@ -18,7 +18,7 @@ $cfg = [
     ],*/
     'log_dir' => __DIR__ . '/log', //日志记录主目录名称
     'log_level' => 0, //日志级别 0-5
-    'app_res_path'=>'http://192.168.0.219:8057',
+    'app_res_path'=>'', //根目录
     //'app_res_path'=>'/',
     //'app_res_path'=>'http://www.test.com', //指定模板资源地址
     'domain' => [
