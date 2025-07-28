@@ -41,11 +41,12 @@ if ($init) { //初始化
         $_SERVER['argv'] = array_values($_SERVER['argv']);
     }
 }
+var_dump($_SERVER['argv']);
 //请求是有指定入口php文件 /xxx.php/c/a?d=1
 if (!empty($_SERVER['argv'][1]) && $pos = strpos($_SERVER['argv'][1], '.php/')) {
     $run = substr($_SERVER['argv'][1], 0, $pos) . '.php';
     $_SERVER['argv'][1] = substr($_SERVER['argv'][1], $pos + 4); //请求地址处理
-    //echo APP_RUN_DIR . '/web' . $run, PHP_EOL;
+    echo APP_RUN_DIR . '/web' . $run, PHP_EOL;
     #print_r($_SERVER);
     if (is_file(APP_RUN_DIR . '/web' . $run)) {
         require APP_RUN_DIR . '/web' . $run;

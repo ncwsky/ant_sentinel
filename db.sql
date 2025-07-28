@@ -39,10 +39,10 @@ CREATE TABLE "admin" (
 INSERT INTO "main"."admin" VALUES (1, 1, 'admin', '$2y$10$4DcAAM1lSp7JmwXMbpBBPuRSM2mNhh/Fz61MUfw2LtSTgrB8vDE6C', '', 'admin', 18523055137, '2217839254@qq.com', '192.168.0.219', '2025-07-25 18:29:50', '2023-12-20 18:30:19', 1);
 
 -- ----------------------------
--- Table structure for ant
+-- Table structure for task
 -- ----------------------------
-DROP TABLE IF EXISTS "main"."ant";
-CREATE TABLE "ant" (
+DROP TABLE IF EXISTS "main"."task";
+CREATE TABLE "task" (
 "id"  INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
 "nongli"  INTEGER DEFAULT 0,
 "fixed"  INTEGER DEFAULT 0,
@@ -63,22 +63,23 @@ CREATE TABLE "ant" (
 );
 
 -- ----------------------------
--- Records of ant
+-- Records of task
 -- ----------------------------
 
 -- ----------------------------
--- Table structure for ant_log
+-- Table structure for task_log
 -- ----------------------------
-DROP TABLE IF EXISTS "main"."ant_log";
-CREATE TABLE "ant_log" (
+DROP TABLE IF EXISTS "main"."task_log";
+CREATE TABLE "task_log" (
 "id"  INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-"a_id"  INTEGER NOT NULL,
+"task_id"  INTEGER NOT NULL,
+"name"  TEXT(64),
 "content"  TEXT,
 "ctime"  INTEGER
 );
 
 -- ----------------------------
--- Records of ant_log
+-- Records of task_log
 -- ----------------------------
 
 -- ----------------------------
@@ -109,12 +110,12 @@ CREATE UNIQUE INDEX "main"."username"
 ON "admin" ("username" ASC);
 
 -- ----------------------------
--- Indexes structure for table ant_log
+-- Indexes structure for table task_log
 -- ----------------------------
 CREATE INDEX "main"."a_id"
-ON "ant_log" ("a_id" ASC, "ctime" ASC);
+ON "task_log" ("a_id" ASC, "ctime" ASC);
 CREATE INDEX "main"."ctime"
-ON "ant_log" ("ctime" ASC);
+ON "task_log" ("ctime" ASC);
 
 -- ----------------------------
 -- Indexes structure for table role

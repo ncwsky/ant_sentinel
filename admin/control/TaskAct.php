@@ -1,0 +1,81 @@
+<?php
+
+namespace admin\control;
+
+
+use common\model\Task;
+use myphp\Helper;
+
+class TaskAct extends Base
+{
+    public function _init()
+    {
+        parent::_init();
+        $this->assign('title', '任务管理');
+    }
+
+    //创建一个方法
+    public function index()
+    {
+        $query = Task::createQuery($_GET);
+        $total = $query->count();
+        $size = Q('size%d{1,200}', 20);
+        $page = Q('page%d{1,}', 1);
+        $offset = Helper::getOffset($page, $size);
+        $ret = $query->order("id desc")->limit($offset)->all();
+
+        return $this->fetch('task-index.html', [
+            'ret' => $ret,
+            'types'=> Task::$typeMap,
+            'statusBg' => [
+                Task::STATUS_OK => 'bg-success', //text-success
+                Task::STATUS_NO => 'bg-secondary', //text-black
+            ],
+            'pages' => Helper::initPage($total, '', $page, $size)
+        ]);
+    }
+
+    public function item()
+    {
+        if (Helper::isPost()) {
+            $id = (int)$this->post('id');
+            if (!Task::toSave($_POST, $id)) {
+                return self::fail(Task::err());
+            }
+            return Helper::outMsg('保存成功！', Q('url:null', U('admin/task/index')));
+        }
+        $id = (int)$this->get('id');
+        $ret = [];
+        if ($id != 0) {
+            $ret = Task::where(['id' => $id])->one();
+        }
+
+        $backUrl = isset($_GET['id']) ? Helper::getReferer() : U('admin/task/item'); //可能从侧边栏进来的
+        return $this->fetch('task-item.html', [
+            'id' => $id,
+            'ret' => $ret,
+            'url' => $backUrl ?: U('admin/task/index')
+        ]);
+    }
+
+    public function del()
+    {
+        $id = (int)$this->get('id');
+        if (!Task::toDel($id)) {
+            return self::fail(Task::err());
+        }
+        return Helper::outMsg('删除成功');
+    }
+
+    public function status()
+    {
+        $id = Q('id%d');
+        $status = Q('status%d{0,1}');
+        if (!Task::toStatus($id, $status)) {
+            return self::fail(Task::err());
+        }
+        return self::ok();
+        //Admin::updateAll(['status' => $status], ['id' => $id, 'id>1']); //初始管理账号不允许操作
+        //return self::ok();
+    }
+}

@@ -11,7 +11,7 @@ use myphp\Value;
  * @package common\model
  *
  * @property int $id
- * @property int $a_id
+ * @property int $task_id
  * @property string $name
  * @property string $content
  * @property int $ctime
@@ -26,11 +26,11 @@ class TaskLog extends \common\CommonModel
     //自增键
     protected $autoIncrement = 'id';
     //表查询的字段
-    protected $fields = 'id,a_id,name,content,ctime';
+    protected $fields = 'id,task_id,name,content,ctime';
     //字段规则 未配置时将自动获取 $fieldRule $prikey $autoIncrement $fields
     protected $fieldRule = [
         'id' => ['type' => 'integer', 'rule' => ['d']],
-        'a_id' => ['type' => 'integer', 'rule' => ['d']],
+        'task_id' => ['type' => 'integer', 'rule' => ['d']],
         'name' => ['type' => 'text', 'rule' => ['s', 'max' => 64], 'def' => null],
         'content' => ['type' => 'text', 'rule' => ['s'], 'def' => null],
         'ctime' => ['type' => 'integer', 'rule' => ['d'], 'def' => null]

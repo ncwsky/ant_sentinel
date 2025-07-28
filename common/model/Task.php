@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace common\model;
 
+use myphp\Value;
+
 /**
  * Class Task
  * @package common\model
@@ -61,4 +63,84 @@ class Task extends \common\CommonModel
     //字段扩展过滤规则 自定义
     protected $extRule = [];
 
+    public static $typeMap = [
+        'http' => 'Url请求',
+        'shell' => '脚本命令'
+    ];
+
+    public static $statusMap = [
+        self::STATUS_OK => '正常',
+        self::STATUS_NO => '禁用',
+    ];
+
+    /**
+     * @param array $params
+     * @param Task|null $self
+     * @return Task
+     */
+    public static function createQuery(array $params = [], Task $self = null): Task
+    {
+        $map = [];
+        $id = $params['id'] ?? 0;
+        if ($id) {
+            $map = ['id' => $id];
+        } else {
+            $status = Value::get($params, 'status', '%d', 99);
+            if ($status != 99) $map['status'] = $status;
+            $type = Value::get($params, 'type', '%s');
+            if ($type) $map['type'] = $type;
+
+            $nongli = Value::get($params, 'nongli', '%d', 99);
+            if ($nongli != 99) $map['nongli'] = $nongli;
+            $fixed = Value::get($params, 'fixed', '%d', 99);
+            if ($fixed != 99) $map['fixed'] = $fixed;
+
+            $name = trim($params['name'] ?? '');
+            if ($name) $map['name::like'] = '%' . $name . '%';
+            $content = trim($params['content'] ?? '');
+            if ($content) $map['content::like'] = '%' . $content . '%';
+        }
+        if ($self instanceof self) {
+            $query = $self->where($map);
+        } else {
+            $query = self::where($map);
+        }
+        return $query;
+    }
+
+
+    public static function toSave(array $data, int $id = 0, bool $hasRole = true): ?Task
+    {
+        if ($id) {
+            $task = self::create()->where(['id' => $id])->one();
+            if (!$task) {
+                return self::errNil('数据无效');
+            }
+        } else {
+            $task = new self();
+        }
+
+        if (empty($data['name'])) {
+            $data['name'] = $data['username'];
+        }
+
+        $task->setData($data);
+        if (false === $task->save()) {
+            return self::errNil(self::err());
+        }
+        return $task;
+    }
+
+    public static function toDel(int $id): ?bool
+    {
+        TaskLog::delAll(['task_id' => $id]);
+        self::delAll(['id' => $id]);
+        return true;
+    }
+
+    public static function toStatus(int $id, $status): ?bool
+    {
+        self::updateAll(['status' => $status], ['id' => $id]);
+        return true;
+    }
 }

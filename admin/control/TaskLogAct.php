@@ -2,20 +2,17 @@
 
 namespace admin\control;
 
-use common\model\AntLog;
-use common\model\Order;
+use common\model\TaskLog;
 use admin\common\OutExcel;
-use user\model\UserMoney;
 use myphp\Helper;
 use myphp\Request;
 
-class AntLogAct extends Base
+class TaskLogAct extends Base
 {
     public function index()
     {
         $errMsg = $this->limitQueryDate('start', 'end', null, '-1 month', '-3 month', '仅允许查询连续3月的数据');
         if ($errMsg) {
-            die($errMsg);
             return Helper::outMsg('0:' . $errMsg);
         }
         $export = Q('export%b');
@@ -27,7 +24,7 @@ class AntLogAct extends Base
             return Helper::outMsg('1:已发出excel生成指令，请稍后通过【导出下载列表】点击下载！', '', '', 3);
         }
 
-        $query = AntLog::createQuery($_GET);
+        $query = TaskLog::createQuery($_GET);
         $total = $query->count();
         $size = Q('size%d{1,200}', 30);
         $page = Q('page%d{1,}', 1);
@@ -58,7 +55,7 @@ class AntLogAct extends Base
             $ret = $query->order("ctime desc")->limit($offset)->all();
         }
 
-        return $this->fetch('ant-log-index.html', [
+        return $this->fetch('task-log-index.html', [
             'ret' => $ret,
             'pages' => Helper::initPage($total, '', $page, $size),
             'hasExportList' => OutExcel::hasExportList(session('adminId'), Request::pathInfo()), #是否有正导出或可下载的列表
