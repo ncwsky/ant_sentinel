@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace common\model;
 
 /**
- * Class Ant
+ * Class Task
  * @package common\model
  *
  * @property int $id
@@ -26,11 +26,11 @@ namespace common\model;
  * @property int $status
  * @property int $ctime
  */
-class Ant extends \common\CommonModel
+class Task extends \common\CommonModel
 {
     // 当前操作数据库名表名
     protected static $dbName = 'db';
-    protected static $tableName = 'ant';
+    protected static $tableName = 'task';
     //主键
     protected $prikey = 'id';
     //自增键
