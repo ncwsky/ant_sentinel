@@ -97,8 +97,8 @@
               <td>{$r['timer']}</td>
               <td>{*date('Y-m-d H:i:s',$r['last_time'])}</td>
               <td>{*date('Y-m-d H:i:s',$r['next_time'])}</td>
-              <td><span class="badge {?$statusBg[$r['status']]}"><?=\common\model\Task::$statusMap[$r['status']]?></span></td>
               <td>{*date('Y-m-d H:i:s',$r['ctime'])}</td>
+              <td><span class="badge {?$statusBg[$r['status']]}"><?=\common\model\Task::$statusMap[$r['status']]?></span></td>
               <td>
                 <div class="btn-group btn-group-sm">
                   <a class="btn btn-default me-1" href="{*U('admin/task/item?id='.$r['id'])}" data-toggle="tooltip" title="编辑"><i class="mdi mdi-pencil me-1"></i></a>

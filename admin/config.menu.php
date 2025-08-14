@@ -9,8 +9,8 @@ return [
     ]],
     'ant'=> [
         'name' => '任务管理', 'icon' => 'mdi mdi-account-multiple', 'sub' => [
-            ['name' => '任务列表', 'url' => 'admin/ant/index'],
-            ['name' => '任务执行日志', 'url' => 'admin/ant-log/index'],
+            ['name' => '任务列表', 'url' => 'admin/task/index'],
+            ['name' => '任务执行日志', 'url' => 'admin/task-log/index'],
         ]
     ]
 ];

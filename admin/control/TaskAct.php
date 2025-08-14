@@ -26,7 +26,7 @@ class TaskAct extends Base
 
         return $this->fetch('task-index.html', [
             'ret' => $ret,
-            'types'=> Task::$typeMap,
+            'typeMap'=> Task::typeMap(),
             'statusBg' => [
                 Task::STATUS_OK => 'bg-success', //text-success
                 Task::STATUS_NO => 'bg-secondary', //text-black
@@ -48,14 +48,50 @@ class TaskAct extends Base
         $ret = [];
         if ($id != 0) {
             $ret = Task::where(['id' => $id])->one();
+            if (!$ret) {
+                return Helper::outMsg('0:数据无效', 'nil');
+            }
+        } else {
+            $ret['type'] = $this->get('type');
+        }
+        if (!empty($ret['type'])) {
+            $ant = Task::ant($ret['type']);
+            $antForm = $ant->form($ret['json']??'', $this->view);
+        } else {
+            $antForm = '';
         }
 
         $backUrl = isset($_GET['id']) ? Helper::getReferer() : U('admin/task/item'); //可能从侧边栏进来的
         return $this->fetch('task-item.html', [
             'id' => $id,
+            'typeMap' => Task::typeMap(),
+            'antForm' => $antForm,
             'ret' => $ret,
             'url' => $backUrl ?: U('admin/task/index')
         ]);
+    }
+
+    public function antForm()
+    {
+        \myphp::conType('text/html');
+        $id = (int)$this->get('id');
+        $ret = [
+            'type' => $this->get('type'),
+            'json' => ''
+        ];
+        if ($id != 0) {
+            $ret = Task::fields('type,json')->where(['id' => $id])->one();
+            if (!$ret) {
+                return '';
+            }
+        }
+        if (!empty($ret['type'])) {
+            $ant = Task::ant($ret['type']);
+            $antForm = $ant->form($ret['json'], $this->view);
+        } else {
+            $antForm = '';
+        }
+        return $antForm;
     }
 
     public function del()

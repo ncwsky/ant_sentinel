@@ -26,7 +26,7 @@
             <input type="hidden" name="id" value="{$id}" id="id">
             <input type="hidden" name="url" value="{$url}">
             <div class="d-flex">
-              <img src="{*myphp::get('app_res_path')}<?=$ret['face']?:'/images/users/avatar.jpg'?>" id="face_img" class="avatar-xl rounded-circle me-3">
+              <img src="{*myphp::get('app_res_path')}<?=!empty($ret['face'])?$ret['face']:'/images/users/avatar.jpg'?>" id="face_img" class="avatar-xl rounded-circle me-3">
               <div class="flex-grow-1">
                 <input type="hidden" name="face" id="face" value="{?$ret['face']}">
                 <button type="button" data-input="face" data-img="face_img" class="btn btn-default cropper-btn">修改头像</button>
