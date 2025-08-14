@@ -14,6 +14,7 @@ use myphp\Value;
  * @property int $task_id
  * @property string $name
  * @property string $content
+ * @property int $status
  * @property int $ctime
  */
 class TaskLog extends \common\CommonModel
@@ -26,40 +27,28 @@ class TaskLog extends \common\CommonModel
     //自增键
     protected $autoIncrement = 'id';
     //表查询的字段
-    protected $fields = 'id,task_id,name,content,ctime';
+    protected $fields = 'id,task_id,name,content,status,ctime';
     //字段规则 未配置时将自动获取 $fieldRule $prikey $autoIncrement $fields
     protected $fieldRule = [
         'id' => ['type' => 'integer', 'rule' => ['d']],
         'task_id' => ['type' => 'integer', 'rule' => ['d']],
         'name' => ['type' => 'text', 'rule' => ['s', 'max' => 64], 'def' => null],
         'content' => ['type' => 'text', 'rule' => ['s'], 'def' => null],
+        'status' => ['type' => 'integer', 'rule' => ['d'], 'def' => null],
         'ctime' => ['type' => 'integer', 'rule' => ['d'], 'def' => null]
     ];
 
     //字段扩展过滤规则 自定义
     protected $extRule = [];
 
-    public static function toSave($uid, $money, $ways, $des='', $ext=''){
-        if ($ext === '' && self::$extJson) {
-            $ext = self::$extJson;
-            self::$extJson = '';
-        }
-        if (is_array($ext)) $ext = toJson($ext);
-
-        $currMoney = 0;
-        if (self::$currMoney === null) {
-            $currMoney = User::getBalance($uid);
-        } else {
-            $currMoney = self::$currMoney;
-            self::$currMoney = null;
-        }
-        //记录明细
-        self::$time = 0; //重置
-        $id = self::insert(['uid' => $uid, 'ways' => $ways, 'money' => $money, 'curr_money' => $currMoney, 'des' => $des, 'ext' => $ext, 'ctime' => date("Y-m-d H:i:s", self::$time ? self::$time : time())]);
+    public static function toSave(int $task_id, string $name, $content, int $status, int $time = 0)
+    {
+        $content = is_scalar($content) && !is_bool($content) ? (string)$content : toJson($content);
+        $id = self::insert(['task_id' => $task_id, 'name' => $name, 'content' => $content, 'status' => $status, 'ctime' => $time ?: time()]);
         if (!$id) {
-            $err = '余额明细记录失败:' . \myphp::err();
+            $err = 'log记录失败:' . \myphp::err();
             self::err($err);
-            toLog($err, 'user');
+            toLog($err, 'log');
             return false;
         }
         return $id;
@@ -68,17 +57,17 @@ class TaskLog extends \common\CommonModel
     /**
      * @param array $params
      * @param null $self
-     * @return AntLog|null
+     * @return TaskLog|null
      */
     public static function createQuery(array $params=[], $self=null){
         $map = [];
-        $a_id = $params['a_id']??0;
-        if ($a_id) $map = ['a_id' => $a_id];
+        $task_id = $params['task_id'] ?? 0;
+        if ($task_id) $map = ['task_id' => $task_id];
 
-        $_GET['start'] = Value::get($params, 'start','date', date("Y-m-d", strtotime('-3 month')).' 00:00:00');
-        $_GET['end'] = Value::get($params, 'end', 'date', date("Y-m-d").' 23:59:59');
+        $_GET['start'] = Value::get($params, 'start', 'date', date("Y-m-d", strtotime('-3 month')) . ' 00:00:00');
+        $_GET['end'] = Value::get($params, 'end', 'date', date("Y-m-d") . ' 23:59:59');
         $map['ctime::>='] = strtotime($_GET['start']);
-        $map['ctime::<='] = strtotime($_GET['end'] );
+        $map['ctime::<='] = strtotime($_GET['end']);
 
         if ($self instanceof self) {
             $query = $self->where($map);

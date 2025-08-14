@@ -6,6 +6,7 @@ namespace common\ant;
 
 use common\model\Task;
 use myphp\Helper;
+use myphp\View;
 
 /**
  * 任务类型接口
@@ -13,17 +14,16 @@ use myphp\Helper;
 class Http implements AntInterface
 {
     //表单渲染
-    public function form(string $json): string
+    public function form(string $json, View $view = null): string
     {
-        $data = json_decode($json, true);
-
-        return '';
+        $data = ['json' => json_decode($json, true)];
+        return $view->fetch('/ant_form/http.html', $data);
     }
 
     //处理表单数据
-    public function data(Task $task): string
+    public function json(array $data): string
     {
-        $json = is_array($task->json) ? toJson($task->json) : $task->json;
+        $json = is_array($data['json']) ? toJson($data['json']) : $data['json'];
         return $json;
     }
 
