@@ -47,14 +47,14 @@ INSERT INTO `admin` VALUES ('1', '1', 'admin', '$2y$10$4DcAAM1lSp7JmwXMbpBBPuRSM
 DROP TABLE IF EXISTS `role`;
 CREATE TABLE `role` (
   `id` smallint(5) unsigned NOT NULL AUTO_INCREMENT,
-  `rank` smallint(6) NOT NULL,
+  `rank_val` smallint(6) NOT NULL,
   `name` varchar(30) CHARACTER SET utf8 DEFAULT '',
   `des` varchar(250) CHARACTER SET utf8 DEFAULT '',
   `purview` text CHARACTER SET utf8,
   `status` tinyint(4) DEFAULT '1',
   `ctime` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `rank` (`rank`)
+  UNIQUE KEY `rank_val` (`rank_val`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COMMENT='管理角色';
 
 -- ----------------------------

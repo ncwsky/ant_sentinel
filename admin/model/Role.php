@@ -11,7 +11,7 @@ use myphp\Value;
  * @package admin\model
  *
  * @property int $id
- * @property int $rank
+ * @property int $rank_val
  * @property string $name
  * @property string $des
  * @property string $purview
@@ -28,11 +28,11 @@ class Role extends \admin\common\CommonModel
     //自增键
     protected $autoIncrement = 'id';
     //表查询的字段
-    protected $fields = 'id,rank,name,des,purview,status,ctime';
+    protected $fields = 'id,rank_val,name,des,purview,status,ctime';
     //字段规则 未配置时将自动获取 $fieldRule $prikey $autoIncrement $fields
     protected $fieldRule = [
         'id' => ['type' => 'int', 'rule' => ['d', 'min' => 0, 'max' => 65535]],
-        'rank' => ['type' => 'int', 'rule' => ['d', 'min' => -32768, 'max' => 32767]],
+        'rank_val' => ['type' => 'int', 'rule' => ['d', 'min' => -32768, 'max' => 32767]],
         'name' => ['type' => 'varchar', 'rule' => ['s', 'max' => 30], 'def' => ''],
         'des' => ['type' => 'varchar', 'rule' => ['s', 'max' => 250], 'def' => ''],
         'purview' => ['type' => 'text', 'rule' => ['s', 'max' => 65535], 'def' => null],
@@ -43,7 +43,7 @@ class Role extends \admin\common\CommonModel
     //字段扩展过滤规则 自定义
     protected $extRule = [
         'name' => ['rule' => ['err' => '请输入角色名称']],
-        'rank' => ['rule' => ['min' => 10, 'err' => '请输入级别值', 'err2' => '级别值不能小于等于10']],
+        'rank_val' => ['rule' => ['min' => 10, 'err' => '请输入级别值', 'err2' => '级别值不能小于等于10']],
     ];
 
     const INIT_ROLE_ID = 1; //初始管理角色ID
@@ -78,11 +78,11 @@ class Role extends \admin\common\CommonModel
         $purview = Value::get($data, 'purview', '%s');
 /*
         $name = Value::get($data, 'name', '%s');
-        $rank = isset($data['rank']) ? (int)$data['rank'] : 0;
+        $rank_val = isset($data['rank_val']) ? (int)$data['rank_val'] : 0;
         if (!$name) {
             return self::errNil('请输入角色名称');
         }
-        if ($rank <= 10) {
+        if ($rank_val <= 10) {
             return self::errNil('级别值不能小于等于10');
         }*/
 

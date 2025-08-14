@@ -5,7 +5,6 @@ namespace admin\control;
 use common\AdminAuth;
 use admin\model\Admin;
 use common\model\Order;
-use common\model\OrderList;
 use myphp\Helper;
 
 class IndexAct extends Base

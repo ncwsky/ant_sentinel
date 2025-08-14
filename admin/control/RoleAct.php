@@ -21,7 +21,7 @@ class RoleAct extends Base
         $size = Q('size%d{1,200}', 2);
         $page = Q('page%d{1,}', 1);
         $offset = Helper::getOffset($page, $size);
-        $ret = $query->order("rank asc,id asc")->limit($offset)->all();
+        $ret = $query->order("rank_val asc,id asc")->limit($offset)->all();
 
         return $this->fetch('role-index.html', [
             'ret' => $ret,

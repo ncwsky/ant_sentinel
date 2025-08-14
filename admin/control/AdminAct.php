@@ -24,7 +24,7 @@ class AdminAct extends Base
         $offset = Helper::getOffset($page, $size);
         //$query->fields('id,role,username,name,phone,mail,login_ip,login_time,ctime,status');
         $ret = $query->order("id desc")->limit($offset)->all();
-        $roles = Role::fields('id,rank,name')->idx('id')->order('rank')->all();
+        $roles = Role::fields('id,rank_val,name')->idx('id')->order('rank_val')->all();
 
         return $this->fetch('admin-index.html', [
             'ret' => $ret,
@@ -52,7 +52,7 @@ class AdminAct extends Base
             $ret = Admin::where(['id' => $id])->one();
         }
 
-        $roles = Role::fields('id,name')->order('rank desc')->all();
+        $roles = Role::fields('id,name')->order('rank_val desc')->all();
         $backUrl = isset($_GET['id']) ? Helper::getReferer() : U('admin/admin/user'); //可能从侧边栏进来的
         return $this->fetch('admin-user.html', [
             'id' => $id,
