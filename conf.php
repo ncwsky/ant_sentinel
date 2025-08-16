@@ -37,6 +37,10 @@ $cfg = [
     ],
     'module_maps' => [ //模块映射 模块名=>模块（项目）路径
         #'user'=>'/module/user', //在/module/目录下
+    ],
+    'type_map' => [
+        'http' => ['class' => '\common\ant\Http', 'name' => 'Url请求'],
+        'shell' => ['class' => '', 'name' => '脚本命令'],
     ]
 ];
 if (is_file(__DIR__ . '/conf.local.php')) {

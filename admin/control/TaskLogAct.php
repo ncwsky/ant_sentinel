@@ -29,7 +29,7 @@ class TaskLogAct extends Base
         $size = Q('size%d{1,200}', 30);
         $page = Q('page%d{1,}', 1);
         $offset = Helper::getOffset($page, $size);
-        $query->fields('id,a_id,name,content,ctime');
+        $query->fields('id,task_id,name,content,ctime');
 
         if ($export) {
             $ret = $query->order("ctime desc")->all();

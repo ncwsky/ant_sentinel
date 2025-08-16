@@ -206,7 +206,7 @@ function topIfrGo(url, name){
             }
         }
     }
-	console.log('window.frameElement.id', window.frameElement.id, 'top.frames', top.frames, 'name', name, 'url', url)
+	console.log('window.frameElement.id', (window.frameElement?window.frameElement.id:''), 'top.frames', top.frames, 'name', name, 'url', url)
 	if (top.frames[name]) {
 		if (name.indexOf('multitabs') != -1) {
 			top.frames[name].src = url ? url : top.frames[name].src;

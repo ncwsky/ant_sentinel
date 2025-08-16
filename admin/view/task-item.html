@@ -94,13 +94,41 @@
                   <span class="input-group-text">秒</span>
                 </div>
 
+                <div class="input-group"> <!-- N分钟 -->
+                  <input type="text" class="form-control" name="min" placeholder="0-59" value="{?$ret['min']}">
+                  <span class="input-group-text">分</span>
+                  <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
+                  <span class="input-group-text">秒</span>
+                </div>
                 <div class="input-group"> <!-- N秒钟 -->
                   <input type="text" class="form-control" name="sec" placeholder="0-59" value="{?$ret['sec']}">
                   <span class="input-group-text">秒</span>
                 </div>
 
-                <div class="input-group"> <!-- N分钟 -->
-                  <input type="text" class="form-control" name="min" placeholder="0-59" value="{?$ret['min']}">
+                <div class="input-group"> <!-- 每星期 -->
+                  <select class="form-select" name="week" id="n_week">
+                    <option value="1">周一</option>
+                    <option value="2">周二</option>
+                    <option value="3">周三</option>
+                    <option value="4">周四</option>
+                    <option value="5">周五</option>
+                    <option value="6">周六</option>
+                    <option value="0">周日</option>
+                  </select>
+                  <input type="text" class="form-control" name="hour" placeholder="0-23|0,1,2...|7-10|7~9" value="{?$ret['hour']}">
+                  <span class="input-group-text">时</span>
+                  <input type="text" class="form-control" name="min" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['min']}">
+                  <span class="input-group-text">分</span>
+                  <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
+                  <span class="input-group-text">秒</span>
+                </div>
+
+                <div class="input-group"> <!-- 每月 -->
+                  <input type="text" class="form-control" name="day" placeholder="0-59" value="{?$ret['day']}">
+                  <span class="input-group-text">日</span>
+                  <input type="text" class="form-control" name="hour" placeholder="0-23|0,1,2...|7-10|7~9" value="{?$ret['hour']}">
+                  <span class="input-group-text">时</span>
+                  <input type="text" class="form-control" name="min" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['min']}">
                   <span class="input-group-text">分</span>
                   <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
                   <span class="input-group-text">秒</span>

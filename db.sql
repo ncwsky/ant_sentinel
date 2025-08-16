@@ -45,8 +45,8 @@ DROP TABLE IF EXISTS "main"."task";
 CREATE TABLE "task" (
 "id"  INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
 "nongli"  INTEGER DEFAULT 0,
-"fixed"  INTEGER DEFAULT 0,
-"timer"  TEXT(128),
+"timer_type"  TEXT(12) NOT NULL,
+"timer"  TEXT(128) NOT NULL,
 "type"  TEXT(24) NOT NULL,
 "week"  TEXT(32) DEFAULT '',
 "month"  TEXT(32) DEFAULT '',
@@ -54,8 +54,10 @@ CREATE TABLE "task" (
 "hour"  TEXT(32) DEFAULT '',
 "min"  TEXT(32) DEFAULT '',
 "sec"  TEXT(32) DEFAULT '',
-"name"  TEXT(64),
-"content"  TEXT NOT NULL,
+"name"  TEXT(64) NOT NULL,
+"json"  TEXT NOT NULL,
+"last_res"  TEXT DEFAULT '',
+"last_status"  INTEGER DEFAULT 1,
 "last_time"  INTEGER,
 "next_time"  INTEGER,
 "status"  INTEGER DEFAULT 1,
@@ -75,6 +77,7 @@ CREATE TABLE "task_log" (
 "task_id"  INTEGER NOT NULL,
 "name"  TEXT(64),
 "content"  TEXT,
+"status"  INTEGER,
 "ctime"  INTEGER
 );
 
@@ -112,8 +115,8 @@ ON "admin" ("username" ASC);
 -- ----------------------------
 -- Indexes structure for table task_log
 -- ----------------------------
-CREATE INDEX "main"."a_id"
-ON "task_log" ("a_id" ASC, "ctime" ASC);
+CREATE INDEX "main"."task_id"
+ON "task_log" ("task_id" ASC, "ctime" ASC);
 CREATE INDEX "main"."ctime"
 ON "task_log" ("ctime" ASC);
 
