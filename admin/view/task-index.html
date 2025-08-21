@@ -102,12 +102,13 @@
               <td>
                 <div class="btn-group btn-group-sm">
                   <a class="btn btn-default me-1" href="{*U('admin/task/item?id='.$r['id'])}" data-toggle="tooltip" title="编辑"><i class="mdi mdi-pencil me-1"></i></a>
-                  <a class="btn btn-warning me-1" href="<?=U('admin/task/del?id='.$r['id'])?>" data-toggle="tooltip" title="删除" rel-action="del" rel-msg="你确定要删除此任务"><i class="mdi mdi-window-close"></i></a>
+                  <a class="btn btn-info me-1" href="<?=U('admin/task/copy?id='.$r['id'])?>" data-toggle="tooltip" title="复制" rel-action="del" rel-msg="你确定要复制此任务">复制</a>
                   {if $r['status']}
-                  <a class="btn btn-sm btn-secondary" href="<?=U('admin/task/status?status=0&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要禁用任务">禁用</a>
+                  <a class="btn btn-sm btn-secondary me-1" href="<?=U('admin/task/status?status=0&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要禁用任务">禁用</a>
                   {else}
-                  <a class="btn btn-sm btn-info" href="<?=U('admin/task/status?status=1&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要启用任务">启用</a>
+                  <a class="btn btn-sm btn-success me-1" href="<?=U('admin/task/status?status=1&id='.$r['id'])?>" rel-action="del" rel-msg="你确定要启用任务">启用</a>
                   {/if}
+                  <a class="btn btn-warning" href="<?=U('admin/task/del?id='.$r['id'])?>" data-toggle="tooltip" title="删除" rel-action="del" rel-msg="你确定要删除此任务"><i class="mdi mdi-window-close"></i></a>
                 </div>
               </td>
             </tr>

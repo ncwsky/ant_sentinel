@@ -41,15 +41,20 @@ class TaskLog extends \common\CommonModel
     //字段扩展过滤规则 自定义
     protected $extRule = [];
 
-    public static function toSave(int $task_id, string $name, $content, int $status, int $time = 0)
+    public static function toSave(int $task_id, string $name, $content, ?int $status, int $time = 0)
     {
+        if(!$task_id){
+            return self::errNil('任务id无效');
+        }
+        if ($status === null) {
+            $status = -1;
+        }
         $content = is_scalar($content) && !is_bool($content) ? (string)$content : toJson($content);
         $id = self::insert(['task_id' => $task_id, 'name' => $name, 'content' => $content, 'status' => $status, 'ctime' => $time ?: time()]);
         if (!$id) {
             $err = 'log记录失败:' . \myphp::err();
-            self::err($err);
             toLog($err, 'log');
-            return false;
+            return self::errNil($err);
         }
         return $id;
     }

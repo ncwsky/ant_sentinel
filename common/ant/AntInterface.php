@@ -19,8 +19,8 @@ interface AntInterface
     public function json(array $data): string;
 
     //执行
-    public function run(Task $task, string &$res): bool;
+    public function run(Task $task, string &$res = null): ?bool;
 
-    public function atfer(Task $task, string $res, int $status, int $time = 0);
+    public function after(Task $task, ?string $res, int $status, int $time = 0);
     public function before(Task $task);
 }

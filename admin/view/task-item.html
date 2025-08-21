@@ -1,319 +1,262 @@
 <!DOCTYPE html>
 <html lang="zh">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
-  <title>任务信息 - {$sys_name}</title>
-  <link href="favicon.ico" rel="shortcut icon" type="image/x-icon">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-touch-fullscreen" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="lib/bootstrap-5.1.3/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.min.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <title>任务信息 - {$sys_name}</title>
+    <link href="favicon.ico" rel="shortcut icon" type="image/x-icon">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-touch-fullscreen" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="stylesheet" href="lib/bootstrap-5.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.min.css">
+    <style>
+        .mx-w-1000 {max-width: 1000px; margin: 0 auto;}
+    </style>
 </head>
 
 <body>
 <div class="container-fluid">
-  {include:endJs.html}
+    <div class="row">
 
-  <script src="js/jquery.form.min.js"></script>
-  <script src="js/validate_jquery.js"></script>
-  <div class="row">
+        <div class="col-lg-12">
+            <div class="card mx-w-1000">
+                <header class="card-header"><div class="card-title">任务信息</div></header>
+                <div class="card-body">
+                    <form method="post" action="#!" id="form" rel-action="form" rel-before="vail.test()">
+                        <input type="hidden" name="id" value="{$id}" id="id">
+                        <input type="hidden" name="url" value="{$url}">
 
-    <div class="col-lg-12">
-      <div class="card mx-w-800">
-        <header class="card-header"><div class="card-title">任务信息</div></header>
-        <div class="card-body">
-          <form class="" method="post" action="#!" id="form" rel-action="form" rel-before="vail.test()">
-            <input type="hidden" name="id" value="{$id}" id="id">
-            <input type="hidden" name="url" value="{$url}">
+                        <div class="mb-3">
+                            <label class="form-label" for="name">任务名称</label>
+                            <input type="text" class="form-control" name="name" id="name" placeholder="输入用户名（1~64字符内）" value="{?$ret['name']}">
+                        </div>
+                        <div class="mb-3 row">
+                            <label for="timer_type" class="form-label">执行周期</label>
 
-            <div class="mb-3">
-              <label class="form-label" for="type">任务类型</label>
-              <select class="form-select" name="type" id="type">
-                {list $typeMap}
-                <option value="{$key}">{$val}</option>
-                {/list}
-              </select>
+                            <div class="col-2 pe-0">
+                                <select class="form-select" name="timer_type" id="timer_type">
+                                    <option value="day">每天</option>
+                                    <option value="n_day">N天</option>
+                                    <option value="hour">每小时</option>
+                                    <option value="n_hour">N小时</option>
+                                    <option value="n_min">N分钟</option>
+                                    <option value="n_sec">N秒钟</option>
+                                    <option value="week">每星期</option>
+                                    <option value="month">每月</option>
+                                    <option value="year">每年</option>
+                                    <option value="fixed">固定时间</option>
+                                    <option value="custom">自定义</option>
+                                </select>
+                            </div>
+                            <div class="col-10">
+                                <div class="input-group timer_type" id="timer_day"> <!-- 每天 -->
+                                    <input type="text" class="form-control" name="hour" value="{?$ret['hour']}">
+                                    <span class="input-group-text">时</span>
+                                    <input type="text" class="form-control" name="min" value="{?$ret['min']}">
+                                    <span class="input-group-text">分</span>
+                                    <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                    <span class="input-group-text">秒</span>
+                                </div>
+
+                                <div class="input-group timer_type" id="timer_n_day"> <!-- N天 -->
+                                    <input type="text" class="form-control" name="day" value="{?$ret['day']}">
+                                    <span class="input-group-text">天</span>
+                                    <input type="text" class="form-control" name="hour" value="{?$ret['hour']}">
+                                    <span class="input-group-text">时</span>
+                                    <input type="text" class="form-control" name="min" value="{?$ret['min']}">
+                                    <span class="input-group-text">分</span>
+                                    <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                    <span class="input-group-text">秒</span>
+                                </div>
+
+                                <div class="input-group timer_type" id="timer_hour"> <!-- 每小时 -->
+                                    <input type="text" class="form-control" name="min" value="{?$ret['min']}">
+                                    <span class="input-group-text">分</span>
+                                    <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                    <span class="input-group-text">秒</span>
+                                </div>
+                                <div class="input-group timer_type" id="timer_n_hour"> <!-- N小时 -->
+                                    <input type="text" class="form-control" name="hour" value="{?$ret['hour']}">
+                                    <span class="input-group-text">时</span>
+                                    <input type="text" class="form-control" name="min" value="{?$ret['min']}">
+                                    <span class="input-group-text">分</span>
+                                    <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                    <span class="input-group-text">秒</span>
+                                </div>
+
+                                <div class="input-group timer_type" id="timer_n_min"> <!-- N分钟 -->
+                                    <input type="text" class="form-control" name="min" value="{?$ret['min']}">
+                                    <span class="input-group-text">分</span>
+                                    <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                    <span class="input-group-text">秒</span>
+                                </div>
+                                <div class="input-group timer_type" id="timer_n_sec"> <!-- N秒钟 -->
+                                    <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                    <span class="input-group-text">秒</span>
+                                </div>
+
+                                <div class="input-group timer_type" id="timer_week"> <!-- 每星期 -->
+                                    <select class="form-select" name="week">
+                                        <option value="1">周一</option>
+                                        <option value="2">周二</option>
+                                        <option value="3">周三</option>
+                                        <option value="4">周四</option>
+                                        <option value="5">周五</option>
+                                        <option value="6">周六</option>
+                                        <option value="0">周日</option>
+                                    </select>
+                                    <input type="text" class="form-control" name="hour" value="{?$ret['hour']}">
+                                    <span class="input-group-text">时</span>
+                                    <input type="text" class="form-control" name="min" value="{?$ret['min']}">
+                                    <span class="input-group-text">分</span>
+                                    <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                    <span class="input-group-text">秒</span>
+                                </div>
+
+                                <div class="input-group timer_type" id="timer_month"> <!-- 每月 -->
+                                    <input type="text" class="form-control" name="day" value="{?$ret['day']}">
+                                    <span class="input-group-text">日</span>
+                                    <input type="text" class="form-control" name="hour" value="{?$ret['hour']}">
+                                    <span class="input-group-text">时</span>
+                                    <input type="text" class="form-control" name="min" value="{?$ret['min']}">
+                                    <span class="input-group-text">分</span>
+                                    <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                    <span class="input-group-text">秒</span>
+                                </div>
+
+                                <div class="input-group timer_type" id="timer_year"> <!-- 每年 -->
+                                    <input type="text" class="form-control" name="month" value="{?$ret['month']}">
+                                    <span class="input-group-text">月</span>
+                                    <input type="text" class="form-control" name="day" value="{?$ret['day']}">
+                                    <span class="input-group-text">日</span>
+                                    <input type="text" class="form-control" name="hour" value="{?$ret['hour']}">
+                                    <span class="input-group-text">时</span>
+                                    <input type="text" class="form-control" name="min" value="{?$ret['min']}">
+                                    <span class="input-group-text">分</span>
+                                    <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                    <span class="input-group-text">秒</span>
+                                </div>
+
+                                <div class="input-group timer_type" id="timer_fixed"> <!-- 固定时间 -->
+                                    <input type="text" class="form-control laydate" autocomplete="off" name="run_time" value="{?$ret['run_time']}">
+                                </div>
+
+                                <div class="timer_type" id="timer_custom"> <!-- 自定义 -->
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" name="sec" value="{?$ret['sec']}">
+                                        <span class="input-group-text">秒</span>
+                                        <input type="text" class="form-control" name="min" value="{?$ret['min']}">
+                                        <span class="input-group-text">分</span>
+                                        <input type="text" class="form-control" name="hour" value="{?$ret['hour']}">
+                                        <span class="input-group-text">时</span>
+                                        <input type="text" class="form-control" name="day" value="{?$ret['day']}">
+                                        <span class="input-group-text">天</span>
+                                        <input type="text" class="form-control" name="month" value="{?$ret['month']}">
+                                        <span class="input-group-text">月</span>
+                                        <input type="text" class="form-control" name="week" value="{?$ret['week']}">
+                                        <span class="input-group-text">周</span>
+                                    </div>
+                                    <pre class="text-dark">
+0   1   2   3   4   5  每项配置可省略，全部省略默认每分钟
+|   |   |   |   |   |
+|   |   |   |   |   +------ day of week (0 - 6) (星期天=0)
+|   |   |   |   +------ month (1 - 12)|1,2,...
+|   |   |   +-------- day of month (1 - 31)|1,2,...
+|   |   +---------- hour (0 - 23)|1,2,...|7-10|7~9
+|   +------------ min (0 - 59)|1,2,...|7-10|7~9
++-------------- sec (0-59)[可省略，如果没有0位,则最小时间粒度是分钟]</pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 配置区域-->
+                        <hr>
+                        <div class="mb-3">
+                            <label class="form-label" for="type">任务类型</label>
+                            <select class="form-select" name="type" id="type">
+                                {list $typeMap}
+                                <option value="{$key}">{$val}</option>
+                                {/list}
+                            </select>
+                        </div>
+                        <div class="mb-3"><!--
+                            <label class="form-label">配置</label>-->
+                            <div id="jsonBody">
+                                {$antForm}
+                            </div>
+                            <!-- <textarea class="d-none" name="json" id="json">{?$ret['json']}</textarea> -->
+                        </div>
+                        <!-- 配置区域end -->
+                        <hr>
+                        <div class="row">
+                            <div class="mb-3 col-3">
+                                <label class="form-label" for="status1">状态</label>
+                                <div class="form-controls">
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" name="status" id="status1" value="1">
+                                        <label class="form-check-label" for="status1">启用</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" name="status" id="status0" value="0">
+                                        <label class="form-check-label" for="status0">禁用</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3 col-3">
+                                <label for="nongli" class="form-label">农历</label>
+                                <div class="form-controls">
+                                    <div class="form-check form-switch">
+                                        <input type="checkbox" class="form-check-input" value="1" name="nongli" id="nongli">
+                                        <label class="form-check-label" for="nongli"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary me-3">保存</button>
+                                <button type="button" onclick="close_win()" class="btn btn-dark">返回</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
             </div>
-            <div class="mb-3">
-              <label class="form-label" for="name">任务名称</label>
-              <input type="text" class="form-control" name="name" id="name" placeholder="输入用户名（1~64字符内）" value="{?$ret['name']}">
-            </div>
-            <div class="mb-3">
-              <label for="timer" class="form-label">执行周期</label>
-
-              <div class="input-group">
-                <select class="form-select" name="timer_type" id="timer_type">
-                  <option value="day">每天</option>
-                  <option value="n_day">N天</option>
-                  <option value="hour">每小时</option>
-                  <option value="n_hour">N小时</option>
-                  <option value="n_min">N分钟</option>
-                  <option value="n_sec">N秒钟</option>
-                  <option value="week">每星期</option>
-                  <option value="month">每月</option>
-                  <option value="fixed">固定时间</option>
-                  <option value="custom">自定义</option>
-                </select>
-
-              <dic class="input-group"> <!-- 每天 -->
-                <input type="text" class="form-control" name="hour" placeholder="0-23|0,1,2...|7-10|7~9" value="{?$ret['hour']}">
-                <span class="input-group-text">时</span>
-                <input type="text" class="form-control" name="min" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['min']}">
-                <span class="input-group-text">分</span>
-                <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
-                <span class="input-group-text">秒</span>
-              </dic>
-
-                <div class="input-group"> <!-- N天 -->
-                  <input type="text" class="form-control" name="day" placeholder="1-31" value="{?$ret['day']}">
-                  <span class="input-group-text">天</span>
-                  <input type="text" class="form-control" name="hour" placeholder="0-23|0,1,2...|7-10|7~9" value="{?$ret['hour']}">
-                  <span class="input-group-text">时</span>
-                  <input type="text" class="form-control" name="min" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['min']}">
-                  <span class="input-group-text">分</span>
-                  <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
-                  <span class="input-group-text">秒</span>
-                </div>
-
-
-                <div class="input-group"> <!-- 每小时 -->
-                  <input type="text" class="form-control" name="min" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['min']}">
-                  <span class="input-group-text">分</span>
-                  <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
-                  <span class="input-group-text">秒</span>
-                </div>
-                <div class="input-group"> <!-- N小时 -->
-                  <input type="text" class="form-control" name="hour" placeholder="0-23" value="{?$ret['hour']}">
-                  <span class="input-group-text">时</span>
-                  <input type="text" class="form-control" name="min" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['min']}">
-                  <span class="input-group-text">分</span>
-                  <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
-                  <span class="input-group-text">秒</span>
-                </div>
-
-                <div class="input-group"> <!-- N分钟 -->
-                  <input type="text" class="form-control" name="min" placeholder="0-59" value="{?$ret['min']}">
-                  <span class="input-group-text">分</span>
-                  <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
-                  <span class="input-group-text">秒</span>
-                </div>
-                <div class="input-group"> <!-- N秒钟 -->
-                  <input type="text" class="form-control" name="sec" placeholder="0-59" value="{?$ret['sec']}">
-                  <span class="input-group-text">秒</span>
-                </div>
-
-                <div class="input-group"> <!-- 每星期 -->
-                  <select class="form-select" name="week" id="n_week">
-                    <option value="1">周一</option>
-                    <option value="2">周二</option>
-                    <option value="3">周三</option>
-                    <option value="4">周四</option>
-                    <option value="5">周五</option>
-                    <option value="6">周六</option>
-                    <option value="0">周日</option>
-                  </select>
-                  <input type="text" class="form-control" name="hour" placeholder="0-23|0,1,2...|7-10|7~9" value="{?$ret['hour']}">
-                  <span class="input-group-text">时</span>
-                  <input type="text" class="form-control" name="min" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['min']}">
-                  <span class="input-group-text">分</span>
-                  <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
-                  <span class="input-group-text">秒</span>
-                </div>
-
-                <div class="input-group"> <!-- 每月 -->
-                  <input type="text" class="form-control" name="day" placeholder="0-59" value="{?$ret['day']}">
-                  <span class="input-group-text">日</span>
-                  <input type="text" class="form-control" name="hour" placeholder="0-23|0,1,2...|7-10|7~9" value="{?$ret['hour']}">
-                  <span class="input-group-text">时</span>
-                  <input type="text" class="form-control" name="min" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['min']}">
-                  <span class="input-group-text">分</span>
-                  <input type="text" class="form-control" name="sec" placeholder="0-59|0,1,2...|7-10|7~9" value="{?$ret['sec']}">
-                  <span class="input-group-text">秒</span>
-                </div>
-              </div>
-              <input type="text" class="form-control" name="timer" id="timer" placeholder="" value="{?$ret['timer']}">
-            </div>
-            <div class="mb-3">
-              <label class="form-label"></label>
-              <div class="form-controls">
-
-              </div>
-            </div>
-            <div id="timerBody">
-              <div class="mb-3">
-                <label for="hour" class="form-label">时分秒（多个时分秒用英文逗号隔开、随机范围使用 最小值~最大值 方式，全为空为默认第分钟）</label>
-                <dic class="input-group">
-                  <span class="input-group-text">时</span>
-                  <input type="text" class="form-control" name="hour" id="hour" placeholder="0-23" value="{?$ret['hour']}">
-                  <span class="input-group-text">分</span>
-                  <input type="text" class="form-control" name="min" id="min" placeholder="0-59" value="{?$ret['min']}">
-                  <span class="input-group-text">秒</span>
-                  <input type="text" class="form-control" name="sec" id="sec" placeholder="0-59" value="{?$ret['sec']}">
-                </dic>
-              </div>
-              <div class="mb-3">
-                <label class="form-label">星期</label>
-                <div class="form-controls">
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="week[]" id="week0" value="0">
-                    <label class="form-check-label" for="week0">星期日</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="week[]" id="week1" value="1">
-                    <label class="form-check-label" for="week1">星期一</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox"  name="week[]"id="week2" value="2">
-                    <label class="form-check-label" for="week2">星期二</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="week[]" id="week3" value="3">
-                    <label class="form-check-label" for="week3">星期三</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="week[]" id="week4" value="4">
-                    <label class="form-check-label" for="week4">星期四</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="week[]" id="week5" value="5">
-                    <label class="form-check-label" for="week5">星期五</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="week[]" id="week6" value="6">
-                    <label class="form-check-label" for="week6">星期六</label>
-                  </div>
-                </div>
-              </div>
-              <div class="mb-3">
-                <label class="form-label">月份</label>
-                <div class="form-controls">
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month1" value="1">
-                    <label class="form-check-label" for="month1">一月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox"  name="month[]"id="month2" value="2">
-                    <label class="form-check-label" for="month2">二月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month3" value="3">
-                    <label class="form-check-label" for="month3">三月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month4" value="4">
-                    <label class="form-check-label" for="month4">四月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month5" value="5">
-                    <label class="form-check-label" for="month5">五月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month6" value="6">
-                    <label class="form-check-label" for="month6">六月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month7" value="7">
-                    <label class="form-check-label" for="month7">七月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month8" value="8">
-                    <label class="form-check-label" for="month8">八月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month9" value="9">
-                    <label class="form-check-label" for="month9">九月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month10" value="10">
-                    <label class="form-check-label" for="month10">十月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month11" value="11">
-                    <label class="form-check-label" for="month11">十一月</label>
-                  </div>
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="month[]" id="month12" value="12">
-                    <label class="form-check-label" for="month12">十二月</label>
-                  </div>
-                </div>
-              </div>
-              <div class="mb-3">
-                <label class="form-label">日期</label>
-                <div class="form-controls">
-                  <?php for($i=1;$i<=31;$i++){
-                echo '<div class="form-check form-check-inline col-1">
-                  <input class="form-check-input" type="checkbox" name="day[]" id="day'.$i.'" value="'.$i.'">
-                  <label class="form-check-label" for="day'.$i.'">'.$i.'</label>
-                </div>';
-                }?>
-                <!--
-                  <div class="form-check form-check-inline">
-                    <input class="form-check-input" type="checkbox" name="day[]" id="day1" value="1">
-                    <label class="form-check-label" for="day1">一月</label>
-                  </div>-->
-              </div>
-            </div>
-
-            <!-- 配置区域-->
-            <hr>
-            <div class="mb-3">
-              <label class="form-label">配置</label>
-              <div id="jsonBody">
-              {$antForm}
-              </div>
-              <!-- <textarea class="d-none" name="json" id="json">{?$ret['json']}</textarea> -->
-            </div>
-            <!-- 配置区域end -->
-
-            <div class="mb-3">
-              <label for="nongli" class="form-label">农历</label>
-              <div class="form-controls">
-                <div class="form-check form-switch">
-                  <input type="checkbox" class="form-check-input" value="1" name="nongli" id="nongli">
-                  <label class="form-check-label" for="nongli"></label>
-                </div>
-              </div>
-            </div>
-            <div class="mb-3">
-              <label class="form-label" for="status1">状态</label>
-              <div class="form-controls">
-                <div class="form-check form-check-inline">
-                  <input type="radio" class="form-check-input" name="status" id="status1" value="1">
-                  <label class="form-check-label" for="status1">启用</label>
-                </div>
-                <div class="form-check form-check-inline">
-                  <input type="radio" class="form-check-input" name="status" id="status0" value="0">
-                  <label class="form-check-label" for="status0">禁用</label>
-                </div>
-              </div>
-            </div>
-            <div class="mb-3">
-              <div class="text-center">
-                <button type="submit" class="btn btn-primary me-3">保存</button>
-                <button type="button" onclick="close_win()" class="btn btn-dark">返回</button>
-              </div>
-            </div>
-          </form>
-
         </div>
-      </div>
     </div>
-  </div>
 
 </div>
 
+{include:endJs.html}
 
+<script src="js/jquery.form.min.js"></script>
+<script src="js/validate_jquery.js"></script>
+<script src="lib/laydate/laydate.js"></script>
 <script>
     autoSelect('type', "{?$ret['type']}")
     autoRadio('status', "{?$ret['status']:1}")
     autoSelect('timer_type', "{?$ret['timer_type']}")
     autoCheckbox('nongli', "{?$ret['nongli']:0}")
-    autoCheckbox('week[]', "{?$ret['week']}")
-    autoCheckbox('month[]', "{?$ret['month']}")
-    autoCheckbox('day[]', "{?$ret['day']}")
+    autoSelect('week', "{?$ret['week']}")
+    laydate.render({
+        elem: 'input.laydate',
+        type: 'datetime',
+        min: '{*date("Y-m-d H:i:s")}',
+        format:  'yyyy-MM-dd HH:mm:ss'
+    });
+
+    //定时
+    $('div.timer_type').hide();
+    $('#timer_type').change(function () {
+        $('div.timer_type').hide()
+        $('div.timer_type').find('input,select').prop('disabled', true)
+        var type = $(this).val()
+        $('#timer_' + type).show()
+        $('#timer_' + type).find('input,select').prop('disabled', false);
+    })
+    $('#timer_type').trigger('change')
 
     var id = {$id};
     $('#type').change(function (){

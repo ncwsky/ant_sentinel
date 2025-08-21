@@ -51,6 +51,7 @@ class TaskAct extends Base
             if (!$ret) {
                 return Helper::outMsg('0:数据无效', 'nil');
             }
+            $ret['run_time'] = $ret['next_time'] ? date('Y-m-d H:i:s', $ret['next_time']) : '';
         } else {
             $ret['type'] = $this->get('type');
         }
@@ -87,6 +88,9 @@ class TaskAct extends Base
         }
         if (!empty($ret['type'])) {
             $ant = Task::ant($ret['type']);
+            if ($ant === null) {
+                return Task::err();
+            }
             $antForm = $ant->form($ret['json'], $this->view);
         } else {
             $antForm = '';
@@ -94,6 +98,14 @@ class TaskAct extends Base
         return $antForm;
     }
 
+    public function copy()
+    {
+        $id = (int)$this->get('id');
+        if (!Task::toCopy($id)) {
+            return self::fail(Task::err());
+        }
+        return Helper::outMsg('复制成功');
+    }
     public function del()
     {
         $id = (int)$this->get('id');

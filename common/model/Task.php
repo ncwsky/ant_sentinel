@@ -147,14 +147,23 @@ class Task extends \common\CommonModel
             $task = new self();
             $data['ctime'] = time();
         }
-        $data['month'] = empty($data['month']) ? '' : implode(',', $data['month']);
-        $data['week'] = empty($data['week']) ? '' : implode(',', $data['week']);
-        $data['day'] = empty($data['day']) ? '' : implode(',', $data['day']);
+        $timers = ['sec', 'min', 'hour', 'day', 'month', 'week'];
+        foreach ($timers as $timer) {
+            if (!isset($data[$timer])) {
+                $data[$timer] = '';
+            } else {
+                $data[$timer] = trim($data[$timer]);
+            }
+        }
 
-        $data['timer'] = self::makeTimer($data);
-        $task->setData($data);
-        $ant = self::ant($task->type);
-        $task->json = $ant->json($data);
+        try {
+            $data['timer'] = self::makeTimer($data);
+            $task->setData($data);
+            $ant = self::ant($task->type);
+            $task->json = $ant->json($data);
+        } catch (\Exception $e) {
+            return self::errNil($e->getMessage());
+        }
         if (!$task->json) {
             return self::errNil('任务配置内容无效');
         }
@@ -206,8 +215,26 @@ class Task extends \common\CommonModel
         }
         return '*';
     }
-    public static function makeTimer(array $data): string
+    public static function makeTimer(array &$data): string
     {
+        if (empty($data['timer_type'])) {
+            throw new \RuntimeException('定时配置方式无效');
+        }
+        if ($data['timer_type'] == 'fixed') {
+            if (empty($data['run_time'])) {
+                throw new \RuntimeException('定时时间无效');
+            }
+            $data['next_time'] = strtotime($data['run_time']);
+            if ($data['next_time'] <= time()) {
+                throw new \RuntimeException('定时时间已过');
+            }
+            return ltrim(date('s', $data['next_time']), '0')
+                . ' ' . ltrim(date('i', $data['next_time']), '0') //分
+                . ' ' . date('G', $data['next_time']) //小时
+                . ' ' . date('j', $data['next_time']) //天
+                . ' ' . date('n', $data['next_time']) //月
+                . ' ' . date('w', $data['next_time']); //周
+        }
         $sec = self::parser($data['sec'], 0, 59);
         if ($sec === null) {
             throw new \RuntimeException('秒配置项无效');
@@ -240,6 +267,22 @@ class Task extends \common\CommonModel
         return $timer;
     }
 
+    public static function toCopy(int $id): ?bool
+    {
+        $data = self::where(['id' => $id])->one();
+        if ($data) {
+            $data['name'] = $data['name'] . '_copy';
+            $data['last_res'] = '';
+            $data['last_status'] = 0;
+            $data['last_time'] = 0;
+            $data['status'] = 0;
+            $data['ctime'] = time();
+            unset($data['id']);
+            self::insert($data);
+        }
+        return true;
+    }
+
     public static function toDel(int $id): ?bool
     {
         TaskLog::delAll(['task_id' => $id]);
@@ -257,16 +300,16 @@ class Task extends \common\CommonModel
     {
         $typeList = self::typeList();
         if (!isset($typeList[$type])) {
-            throw new \RuntimeException('任务类型不存在', 400);
+            return self::errNil('任务类型不存在');
         }
         try {
             $class = $typeList[$type]['class'];
             $ant = new $class();
         } catch (\Exception|\Error $e) {
-            throw new \RuntimeException('任务类型无效'.$class.': '.$e->getMessage(), 400);
+            return self::errNil('任务类型无效'.$class.': '.$e->getMessage());
         }
         if (!$ant instanceof AntInterface) { //不是指定的接口类
-            throw new \RuntimeException('任务类型不匹配AntInterface接口类', 400);
+            return self::errNil('任务类型不匹配AntInterface接口类');
         }
         return $ant;
     }

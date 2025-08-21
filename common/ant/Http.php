@@ -28,21 +28,26 @@ class Http implements AntInterface
     }
 
     //执行
-    public function run(Task $task, string &$res): bool
+    public function run(Task $task, string &$res = null): ?bool
     {
-        $json = json_decode($task->json, true);
+        $json = $task->json ? (array)json_decode($task->json, true) : [];
         $method = $json['method'] ?? 'get';
         $url = $json['url'] ?? '';
         $data = $json['data'] ?? null;
-        $timeout = $json['timeout'] ?? 30;
+        $timeout = isset($json['timeout'] ) ? (int)$json['timeout'] : 30;
+        $redirect = isset($json['redirect'] ) ? (int)$json['redirect'] : 0;
         $header = $json['header'] ?? '';
         if (!$url) {
             $res = null;
             return false;
         }
-        $res = \Http::curlSend($url, $method, $data, $timeout, $header);
+        $opt = [];
+        if ($redirect > 0) {
+            $opt['redirect'] = $redirect;
+        }
+        $res = \Http::curlSend($url, $method, $data, $timeout, $header, $opt);
 
-        $ok = null;
+        $ok = false;
         if ($res !== false) {
             //字符串匹配   json解析处理匹配  正则匹配 todo
             $resType = $json['res_type'] ?? '';
@@ -51,7 +56,6 @@ class Http implements AntInterface
                 if (!empty($json['fail_mark']) && isset($json['fail_val']) && $json['fail_val'] !== '') {
                     if (Helper::getValue($ret, $json['fail_mark']) == $json['fail_val']) {
                         //todo 失败
-                        $ok = false;
                     }
                 } elseif (!empty($json['ok_mark']) && isset($json['ok_val']) && $json['ok_val'] !== '') {
                     if (Helper::getValue($ret, $json['ok_mark']) == $json['ok_val']) {
@@ -63,7 +67,6 @@ class Http implements AntInterface
                 if (!empty($json['fail_mark'])) {
                     if (strpos($res, $json['fail_mark']) !== false) {
                         //todo 失败
-                        $ok = false;
                     }
                 } elseif (!empty($json['ok_mark'])) {
                     if (strpos($res, $json['ok_mark']) !== false) {
@@ -74,12 +77,13 @@ class Http implements AntInterface
             }
         } else {
             //todo 失败 请求失败
-            $ok = false;
+            $res = '';
+            $ok = null;
         }
         return $ok;
     }
 
-    public function atfer(Task $task, string $res, int $status, int $time = 0)
+    public function after(Task $task, ?string $res, int $status, int $time = 0)
     {
 
     }
