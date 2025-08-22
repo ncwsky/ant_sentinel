@@ -6,6 +6,7 @@ namespace common\model;
 
 use common\ant\AntInterface;
 use myphp\Value;
+use Workerman\Crontab\Crontab;
 
 /**
  * Class Task
@@ -312,9 +313,82 @@ class Task extends \common\CommonModel
         return $ant;
     }
 
-    public static $taskList = [];
-    public static function toRun()
+    /**
+     * 执行任务
+     * @param int $id
+     * @return void
+     */
+    public static function run(int $id)
     {
-        self::fields('id,timer')->where(['status' => self::STATUS_OK])->all();
+        $res = '';
+        try {
+            $task = Task::create()->fields('id,type,name,json')->where(['id' => $id])->one();
+            if (!$task || $task->status != self::STATUS_OK) {
+                throw new \Exception('任务不存在或已启用');
+            }
+            $task->last_time = time();
+
+            $ant = Task::ant($task->type);
+            if ($ant === null) {
+                throw new \Exception(Task::err());
+            }
+
+            $ant->before($task);
+            $task->last_status = (int)$ant->run($task, $res);
+            $ant->after($task, $res, $task->last_status);
+        } catch (\Exception|\Error $e) {
+            toLog($id . ': ' . $e->getMessage());
+            if (isset($task)) {
+                $task->last_status = 0;
+            }
+        }
+        if (isset($task)) {
+            try {
+                $task->save(null, null);
+                TaskLog::toSave($task->id, $task->name, $res, $task->last_status);
+            } catch (\Exception|\Error $e) {
+                toLog($id . ': 更新报错 ' . $e->getMessage());
+            }
+        }
+    }
+
+    private static function newCrontab(int $id, string $timer): int
+    {
+        $crontab = new \Workerman\Crontab\Crontab($timer, function () use ($id) {
+            self::run($id);
+        }, $id); //把任务id记录到定时名称里
+        return $crontab->getId();
+    }
+
+    /**
+     * 任务定时
+     * @param int|null $workerId
+     * @return void
+     */
+    public static function toCrontab(int $workerId = null): void
+    {
+        if ($workerId !== 0) { //仅在第一进程里处理定时
+            return;
+        }
+        $tasks = self::fields('id,timer,next_time')->where(['status' => self::STATUS_OK])->idx('id')->all();
+        $crontabAll = Crontab::getAll();
+        //检测已有定时
+        foreach ($crontabAll as $timerId => $crontab) {
+            $id = (int)$crontab->getName();
+            if (isset($tasks[$id])) {
+                if ($tasks[$id]['timer'] != $crontab->getRule()) { //定时规则有变动
+                    Crontab::remove($timerId); //移除旧的定时
+
+                    self::newCrontab($id, $tasks[$id]['timer']); //生成新的定时
+                }
+                unset($tasks[$id]); //移除已有任务数据
+            } else { //移除定时
+                Crontab::remove($timerId);
+            }
+        }
+        //添加新的定时
+        foreach ($tasks as $id => $task) {
+            self::newCrontab($id, $task['timer']);
+        }
     }
 }

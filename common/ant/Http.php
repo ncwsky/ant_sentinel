@@ -83,7 +83,7 @@ class Http implements AntInterface
         return $ok;
     }
 
-    public function after(Task $task, ?string $res, int $status, int $time = 0)
+    public function after(Task $task, ?string $res, int $status)
     {
 
     }

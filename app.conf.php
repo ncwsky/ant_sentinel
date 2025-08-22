@@ -1,4 +1,7 @@
 <?php
+
+use Workerman\Timer;
+
 return [
     'name' => 'myApp', //服务名
     'ip' => '0.0.0.0', //监听地址
@@ -10,18 +13,19 @@ return [
         //'reusePort'=> true, //设置当前worker是否开启监听端口复用(socket的SO_REUSEPORT选项)
         //'reloadable' => true, //设置当前Worker实例是否可以reload 默认为true
         //'user' => 'www-data', //设置worker/task子进程的进程用户 提升服务器程序的安全性
-        //swoole
-        'open_http2_protocol' => true,
-        'package_max_length' => 10 * 1024 * 1024 //包大小
     ],
     'event' => [
         'onWorkerStart' => function ($server, $workerId) {
             if ($workerId == 0) {
-                $crontab = new \Workerman\Crontab\Crontab('50 7 * * *', function(){
-                    //
+                \common\model\Task::toCrontab($workerId); //初始化任务
+                //每60秒检查一次任务
+                Timer::add(60, function () use ($workerId) {
+                    \common\model\Task::toCrontab($workerId);
                 });
-                $crontab->getId();
             }
-        }
+        },
+        'onWorkerStop' => function ($server, $workerId) {
+
+        },
     ],
 ];
