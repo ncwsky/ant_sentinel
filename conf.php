@@ -17,7 +17,7 @@ $cfg = [
         'select'=>2 //选择库 * /
     ],*/
     'log_dir' => __DIR__ . '/log', //日志记录主目录名称
-    'log_level' => 0, //日志级别 0-5
+    'log_level' => 1, //日志级别 0-5
     'app_res_path'=>'', //根目录
     //'app_res_path'=>'/',
     //'app_res_path'=>'http://www.test.com', //指定模板资源地址
@@ -36,7 +36,7 @@ $cfg = [
         #'/test.txt'=>'/index/test'
     ],
     'module_maps' => [ //模块映射 模块名=>模块（项目）路径
-        #'user'=>'/module/user', //在/module/目录下
+        'admin'=>'/admin', //在/module/目录下
     ],
     'type_map' => [
         'http' => ['class' => '\common\ant\Http', 'name' => 'Url请求'],
