@@ -293,3 +293,34 @@ function cliClearTmp()
     }
     echo date('Y-m-d H:i:s') .' ClearTmp ok',PHP_EOL;
 }
+
+/**
+ * 简单的应用异步处理
+ * php cli.php Task
+ * @param int $size
+ */
+function cliTask(int $size = 100)
+{
+    $run = (int)getCache()->get('__task_run');
+    if ($run >= 30) {
+        echo '最多允许30个处理进程', PHP_EOL;
+        return;
+    }
+    $run++;
+    getCache()->set('__task_run', $run);
+
+    $n = 0;
+    try {
+        $time = time();
+
+
+    } catch (\Exception $e) {
+        //todo alarm
+        toLog(sprintf('line:%s, file:%s, err:%s, trace:%s', $e->getLine(), $e->getFile(), $e->getMessage(), $e->getTraceAsString()), 'task');
+    }
+    $run--;
+    getCache()->set('__task_run', $run);
+
+    echo 'Task ok['.$n.']',PHP_EOL;
+}
+

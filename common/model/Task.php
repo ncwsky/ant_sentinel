@@ -46,7 +46,7 @@ class Task extends \common\CommonModel
     protected $fieldRule = [
         'id' => ['type' => 'integer', 'rule' => ['d']],
         'nongli' => ['type' => 'integer', 'rule' => ['d'], 'def' => '0'],
-        'timer_type' => ['type' => 'text', 'rule' => ['s', 'max' => 12], 'def' => '0'],
+        'timer_type' => ['type' => 'text', 'rule' => ['s', 'max' => 12]],
         'timer' => ['type' => 'text', 'rule' => ['s', 'max' => 128]],
         'type' => ['type' => 'text', 'rule' => ['s', 'max' => 24]],
         'week' => ['type' => 'text', 'rule' => ['s', 'max' => 32], 'def' => ''],
@@ -59,23 +59,21 @@ class Task extends \common\CommonModel
         'json' => ['type' => 'text', 'rule' => ['s']],
         'last_res' => ['type' => 'text', 'rule' => ['s'], 'def' => ''],
         'last_status' => ['type' => 'integer', 'rule' => ['d'], 'def' => '1'],
-        'last_time' => ['type' => 'integer', 'rule' => ['d'], 'def' => null],
-        'next_time' => ['type' => 'integer', 'rule' => ['d'], 'def' => null],
+        'last_time' => ['type' => 'integer', 'rule' => ['d'], 'def' => '0'],
+        'next_time' => ['type' => 'integer', 'rule' => ['d'], 'def' => '0'],
         'status' => ['type' => 'integer', 'rule' => ['d'], 'def' => '1'],
-        'ctime' => ['type' => 'integer', 'rule' => ['d'], 'def' => null]
+        'ctime' => ['type' => 'integer', 'rule' => ['d']]
     ];
 
     //字段扩展过滤规则 自定义
     protected $extRule = [];
 
-    public static $typeMap = [
-        'http' => 'Url请求',
-        'shell' => '脚本命令'
-    ];
+    const STATUS_END = -1; //已结束 主要用于固定时间任务
 
     public static $statusMap = [
         self::STATUS_OK => '正常',
         self::STATUS_NO => '禁用',
+        self::STATUS_END => '已结束'
     ];
 
     public static function typeMap(): array
@@ -233,7 +231,7 @@ class Task extends \common\CommonModel
                 . ' ' . date('G', $data['next_time']) //小时
                 . ' ' . date('j', $data['next_time']) //天
                 . ' ' . date('n', $data['next_time']) //月
-                . ' ' . date('w', $data['next_time']); //周
+                . ' *'; //周  . date('w', $data['next_time'])
         }
         $sec = self::parser($data['sec'], 0, 59);
         if ($sec === null) {
@@ -312,5 +310,11 @@ class Task extends \common\CommonModel
             return self::errNil('任务类型不匹配AntInterface接口类');
         }
         return $ant;
+    }
+
+    public static $taskList = [];
+    public static function toRun()
+    {
+        self::fields('id,timer')->where(['status' => self::STATUS_OK])->all();
     }
 }

@@ -95,8 +95,8 @@
               <td>{$r['name']}</td>
               <td>{*$r['nongli']?'是':'否'}</td>
               <td>{$r['timer']}</td>
-              <td>{*date('Y-m-d H:i:s',$r['last_time'])}</td>
-              <td>{*date('Y-m-d H:i:s',$r['next_time'])}</td>
+              <td>{*$r['last_time']?date('Y-m-d H:i:s',$r['last_time']):'-'}</td>
+              <td>{*$r['next_time']?date('Y-m-d H:i:s',$r['next_time']):'-'}</td>
               <td>{*date('Y-m-d H:i:s',$r['ctime'])}</td>
               <td><span class="badge {?$statusBg[$r['status']]}"><?=\common\model\Task::$statusMap[$r['status']]?></span></td>
               <td>

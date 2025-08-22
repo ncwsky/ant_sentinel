@@ -13,5 +13,15 @@ return [
         //swoole
         'open_http2_protocol' => true,
         'package_max_length' => 10 * 1024 * 1024 //包大小
-    ]
+    ],
+    'event' => [
+        'onWorkerStart' => function ($server, $workerId) {
+            if ($workerId == 0) {
+                $crontab = new \Workerman\Crontab\Crontab('50 7 * * *', function(){
+                    //
+                });
+                $crontab->getId();
+            }
+        }
+    ],
 ];

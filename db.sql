@@ -58,10 +58,10 @@ CREATE TABLE "task" (
 "json"  TEXT NOT NULL,
 "last_res"  TEXT DEFAULT '',
 "last_status"  INTEGER DEFAULT 1,
-"last_time"  INTEGER,
-"next_time"  INTEGER,
+"last_time"  INTEGER DEFAULT 0,
+"next_time"  INTEGER DEFAULT 0,
 "status"  INTEGER DEFAULT 1,
-"ctime"  INTEGER
+"ctime"  INTEGER NOT NULL
 );
 
 -- ----------------------------
