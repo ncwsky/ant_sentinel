@@ -31,6 +31,7 @@ class TaskAct extends Base
                 Task::STATUS_OK => 'bg-success', //text-success
                 Task::STATUS_NO => 'bg-secondary', //text-black
             ],
+            'timerTypeMap' => Task::$timerTypeMap,
             'pages' => Helper::initPage($total, '', $page, $size)
         ]);
     }
@@ -66,6 +67,7 @@ class TaskAct extends Base
         return $this->fetch('task-item.html', [
             'id' => $id,
             'typeMap' => Task::typeMap(),
+            'timerTypeMap' => Task::$timerTypeMap,
             'antForm' => $antForm,
             'ret' => $ret,
             'url' => $backUrl ?: U('admin/task/index')

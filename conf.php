@@ -40,7 +40,7 @@ $cfg = [
     ],
     'type_map' => [
         'http' => ['class' => '\common\ant\Http', 'name' => 'Url请求'],
-        'shell' => ['class' => '', 'name' => '脚本命令'],
+        'shell' => ['class' => '\common\ant\Shell', 'name' => '脚本命令'],
     ]
 ];
 if (is_file(__DIR__ . '/conf.local.php')) {

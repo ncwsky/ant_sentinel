@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace common\model;
 
 use common\ant\AntInterface;
+use myphp\Log;
 use myphp\Value;
 use Workerman\Crontab\Crontab;
 
@@ -14,6 +15,7 @@ use Workerman\Crontab\Crontab;
  *
  * @property int $id
  * @property int $nongli
+ * @property int $is_rand
  * @property string $timer_type
  * @property string $timer
  * @property string $type
@@ -42,11 +44,12 @@ class Task extends \common\CommonModel
     //自增键
     protected $autoIncrement = 'id';
     //表查询的字段
-    protected $fields = 'id,nongli,timer_type,timer,type,week,month,day,hour,min,sec,name,json,last_res,last_status,last_time,next_time,status,ctime';
+    protected $fields = 'id,nongli,is_rand,timer_type,timer,type,week,month,day,hour,min,sec,name,json,last_res,last_status,last_time,next_time,status,ctime';
     //字段规则 未配置时将自动获取 $fieldRule $prikey $autoIncrement $fields
     protected $fieldRule = [
         'id' => ['type' => 'integer', 'rule' => ['d']],
         'nongli' => ['type' => 'integer', 'rule' => ['d'], 'def' => '0'],
+        'is_rand' => ['type' => 'integer', 'rule' => ['d'], 'def' => '0'],
         'timer_type' => ['type' => 'text', 'rule' => ['s', 'max' => 12]],
         'timer' => ['type' => 'text', 'rule' => ['s', 'max' => 128]],
         'type' => ['type' => 'text', 'rule' => ['s', 'max' => 24]],
@@ -77,6 +80,23 @@ class Task extends \common\CommonModel
         self::STATUS_END => '已结束'
     ];
 
+    /**
+     * @var array|string[] 定时类型
+     */
+    public static $timerTypeMap = [
+        'day' => '每天',
+        'n_day' => 'N天',
+        'hour' => '每小时',
+        'n_hour' => 'N小时',
+        'n_min' => 'N分钟',
+        'n_sec' => 'N秒钟',
+        'week' => '每星期',
+        'month' => '每月',
+        'year' => '每年',
+        'fixed' => '固定时间',
+        'custom' => '自定义'
+    ];
+
     public static function typeMap(): array
     {
         $data = [];
@@ -102,10 +122,10 @@ class Task extends \common\CommonModel
     }
     /**
      * @param array $params
-     * @param Task|null $self
+     * @param string|null $self
      * @return Task
      */
-    public static function createQuery(array $params = [], Task $self = null): Task
+    public static function createQuery(array $params = [], $fields = 'id,nongli,is_rand,timer_type,timer,type,week,month,day,hour,min,sec,name,last_res,last_status,last_time,next_time,status,ctime'): Task
     {
         $map = [];
         $id = $params['id'] ?? 0;
@@ -116,6 +136,8 @@ class Task extends \common\CommonModel
             if ($status != 99) $map['status'] = $status;
             $type = Value::get($params, 'type', '%s');
             if ($type) $map['type'] = $type;
+            $timer_type = Value::get($params, 'timer_type', '%s');
+            if ($timer_type) $map['timer_type'] = $timer_type;
 
             $nongli = Value::get($params, 'nongli', '%d', 99);
             if ($nongli != 99) $map['nongli'] = $nongli;
@@ -127,10 +149,9 @@ class Task extends \common\CommonModel
             $json = trim($params['json'] ?? '');
             if ($json) $map['json::like'] = '%' . $json . '%';
         }
-        if ($self instanceof self) {
-            $query = $self->where($map);
-        } else {
-            $query = self::where($map);
+        $query = self::where($map);
+        if ($fields) {
+            $query->fields($fields);
         }
         return $query;
     }
@@ -157,7 +178,19 @@ class Task extends \common\CommonModel
 
         try {
             $data['timer'] = self::makeTimer($data);
+            $data['is_rand'] = 0;
             $task->setData($data);
+
+            //是否有随机设置
+            if ($task->timer_type != 'fixed') {
+                $allowRand = in_array($task->timer_type, ['day', 'hour']);
+                $isRandHour = strpos($task->hour, '~');
+                $isRandHMin = strpos($task->min, '~');
+                $isRandSec = strpos($task->sec, '~');
+                $isRand = $allowRand && ($isRandHour || $isRandHMin || $isRandSec);
+                $task->is_rand = (int)$isRand;
+            }
+
             $ant = self::ant($task->type);
             $task->json = $ant->json($data);
         } catch (\Exception $e) {
@@ -198,7 +231,7 @@ class Task extends \common\CommonModel
             }
             return $str;
         } elseif (strpos($str, '~')) { //随机
-            $vals = explode('~', $str);
+            $vals = explode('~', $str, 2);
             foreach ($vals as $k => $val) {
                 $vals[$k] = (int)$vals[$k];
                 if (!$okVal($val)) {
@@ -315,16 +348,38 @@ class Task extends \common\CommonModel
 
     /**
      * 执行任务
-     * @param int $id
+     * @param int $id 任务id
+     * @param int $timerId 定时id
      * @return void
      */
-    public static function run(int $id)
+    public static function run(int $id, int $timerId)
     {
+        Log::DEBUG($id . ' run start');
         $res = '';
         try {
-            $task = Task::create()->fields('id,type,name,json')->where(['id' => $id])->one();
+            $task = Task::create()->fields('id,is_rand,timer_type,type,week,month,day,hour,min,sec,name,json,last_time,next_time,status')->where(['id' => $id])->one();
             if (!$task || $task->status != self::STATUS_OK) {
                 throw new \Exception('任务不存在或已启用');
+            }
+            if ($task->timer_type == 'fixed') {
+                if (time() < $task->next_time) {
+                    throw new \Exception('执行日期还未达指定日期' . date('Y-m-d H:i:s', $task->next_time), 100);
+                }
+                Crontab::remove($timerId); //固定时间只需要执行一次
+            } elseif ($task->is_rand && $task->last_time) {
+                if (strpos($task->hour, '~')) {
+                    if (date('Y-m-d') == date('Y-m-d', $task->last_time)) {
+                        throw new \Exception('随机时钟在当天不重复执行', 100);
+                    }
+                } elseif (strpos($task->min, '~')) {
+                    if (date('H') == date('H', $task->last_time)) {
+                        throw new \Exception('随机分钟在小时内不重复执行', 100);
+                    }
+                } elseif (strpos($task->sec, '~')) {
+                    if (date('i') == date('i', $task->last_time)) {
+                        throw new \Exception('随机秒钟在分钟内不重复执行', 100);
+                    }
+                }
             }
             $task->last_time = time();
 
@@ -337,26 +392,38 @@ class Task extends \common\CommonModel
             $task->last_status = (int)$ant->run($task, $res);
             $ant->after($task, $res, $task->last_status);
         } catch (\Exception|\Error $e) {
-            toLog($id . ': ' . $e->getMessage());
-            if (isset($task)) {
-                $task->last_status = 0;
+            if ($e->getCode() == 100) {
+                Log::DEBUG($id . ': ' . $e->getMessage());
+                unset($task);
+            } else {
+                Log::NOTICE($id . ': ' . $e->getMessage());
+                if (isset($task)) {
+                    $task->last_status = 0;
+                }
             }
         }
         if (isset($task)) {
             try {
+                //有随机的时分秒 刷新新的定时规则
+                if ($task->is_rand) {
+                    $data = $task->getData();
+                    $task->timer = self::makeTimer($data);
+                }
                 $task->save(null, null);
                 TaskLog::toSave($task->id, $task->name, $res, $task->last_status);
             } catch (\Exception|\Error $e) {
-                toLog($id . ': 更新报错 ' . $e->getMessage());
+                Log::NOTICE($id . ': 更新报错 ' . $e->getMessage());
             }
         }
+        Log::DEBUG($id . ' run end');
     }
 
     private static function newCrontab(int $id, string $timer): int
     {
-        $crontab = new \Workerman\Crontab\Crontab($timer, function () use ($id) {
-            self::run($id);
+        $crontab = new \Workerman\Crontab\Crontab($timer, function () use ($id, $crontab) {
+            self::run($id, $crontab->getId());
         }, $id); //把任务id记录到定时名称里
+        Log::DEBUG($id . ' new crontab(' . $crontab->getId() . ')');
         return $crontab->getId();
     }
 

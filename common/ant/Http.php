@@ -9,22 +9,23 @@ use myphp\Helper;
 use myphp\View;
 
 /**
- * 任务类型接口
+ * url请求
+ * //todo 批量执行、多个执行一个成功，可加延时，继续下一个
  */
 class Http implements AntInterface
 {
     //表单渲染
     public function form(string $json, View $view = null): string
     {
-        $data = ['json' => json_decode($json, true)];
+        $data = ['json' => $json ? (array)json_decode($json, true) : []];
+        //$data['json']['data'] = isset($data['json']['data']) ? html_encode($data['json']['data']) : '';
         return $view->fetch('/ant_form/http.html', $data);
     }
 
     //处理表单数据
     public function json(array $data): string
     {
-        $json = is_array($data['json']) ? toJson($data['json']) : $data['json'];
-        return $json;
+        return is_array($data['json']) ? toJson($data['json']) : $data['json'];
     }
 
     //执行

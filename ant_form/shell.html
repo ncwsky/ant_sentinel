@@ -1,0 +1,21 @@
+<div class="mb-3">
+  <label for="json.data">执行脚本</label>
+  <textarea class="form-control" rows="4" name="json[data]" id="json.data">{?$json['data']}</textarea>
+</div>
+
+<div class="mb-3">
+  <div class="text-info">成功标识与失败标识二选一设置</div>
+  <label for="json.ok_mark">成功标识</label>
+  <textarea class="form-control" placeholder="填写成功包含的字符串" name="json[ok_mark]" id="json.ok_mark">{?$json['ok_mark']}</textarea>
+</div>
+<div class="mb-3">
+  <label for="json.fail_mark">失败标识（优先匹配）</label>
+  <textarea class="form-control" placeholder="填写失败包含的字符串" name="json[fail_mark]" id="json.fail_mark">{?$json['fail_mark']}</textarea>
+</div>
+
+<script defer>
+  function runTypeJs(){
+    // 你的代码
+    console.log("运行JS");
+  }
+</script>

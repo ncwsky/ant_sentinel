@@ -29,7 +29,7 @@ interface AntInterface
 
     /**
      * 执行
-     * @param Task $task 任务数据对象 id,type,name,json
+     * @param Task $task 任务数据对象 id,timer_type,type,week,month,day,hour,min,sec,name,json,last_time
      * @param string|null $res 执行的结果 用于日志记录
      * @return bool|null
      */
