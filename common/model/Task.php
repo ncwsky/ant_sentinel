@@ -437,6 +437,7 @@ class Task extends \common\CommonModel
      */
     public static function toCrontab(int $workerId = null): void
     {
+        //todo 在增加修改删除时处理，在初始时查询全部任务
         if ($workerId !== 0) { //仅在第一进程里处理定时
             return;
         }
