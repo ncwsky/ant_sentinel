@@ -275,7 +275,13 @@
             }
         })
     })
-    if (!id) $('#type').trigger('change')
+    if (id) {
+        if (typeof runTypeJs == 'function') {
+            runTypeJs()
+        }
+    } else {
+        $('#type').trigger('change')
+    }
 
     var vail = $('#form').validate_form([{
         name:'name',

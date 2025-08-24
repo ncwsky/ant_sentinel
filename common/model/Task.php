@@ -349,10 +349,10 @@ class Task extends \common\CommonModel
     /**
      * 执行任务
      * @param int $id 任务id
-     * @param int $timerId 定时id
+     * @param int $timerId 定时id todo 后续看是否需要传入
      * @return void
      */
-    public static function run(int $id, int $timerId)
+    public static function run(int $id, int $timerId = 0)
     {
         Log::DEBUG($id . ' run start');
         $res = '';
@@ -365,7 +365,10 @@ class Task extends \common\CommonModel
                 if (time() < $task->next_time) {
                     throw new \Exception('执行日期还未达指定日期' . date('Y-m-d H:i:s', $task->next_time), 100);
                 }
-                Crontab::remove($timerId); //固定时间只需要执行一次
+                if (date('Y') != date('Y', $task->next_time)) {
+                    throw new \Exception('执行日期已超过指定日期' . date('Y-m-d H:i:s', $task->next_time), 100);
+                }
+                //Crontab::remove($timerId); //固定时间只需要执行一次
             } elseif ($task->is_rand && $task->last_time) {
                 if (strpos($task->hour, '~')) {
                     if (date('Y-m-d') == date('Y-m-d', $task->last_time)) {
@@ -420,8 +423,8 @@ class Task extends \common\CommonModel
 
     private static function newCrontab(int $id, string $timer): int
     {
-        $crontab = new \Workerman\Crontab\Crontab($timer, function () use ($id, $crontab) {
-            self::run($id, $crontab->getId());
+        $crontab = new \Workerman\Crontab\Crontab($timer, function () use ($id) {
+            self::run($id);
         }, $id); //把任务id记录到定时名称里
         Log::DEBUG($id . ' new crontab(' . $crontab->getId() . ')');
         return $crontab->getId();
@@ -437,7 +440,7 @@ class Task extends \common\CommonModel
         if ($workerId !== 0) { //仅在第一进程里处理定时
             return;
         }
-        $tasks = self::fields('id,timer,next_time')->where(['status' => self::STATUS_OK])->idx('id')->all();
+        $tasks = self::fields('id,timer')->where(['status' => self::STATUS_OK])->idx('id')->all();
         $crontabAll = Crontab::getAll();
         //检测已有定时
         foreach ($crontabAll as $timerId => $crontab) {

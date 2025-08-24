@@ -24,7 +24,7 @@
           <div class="m-3">
           <div class="row row-cols-lg-auto g-1 align-items-center">
             <div class="col-12">
-              <input class="form-control" type="text" name="a_id" placeholder="任务ID.." value="<?=$_GET['a_id']??''?>">
+              <input class="form-control" type="text" name="task_id" placeholder="任务ID.." value="<?=$_GET['task_id']??''?>">
             </div>
             <div class="col-12">
               <input type="text" class="form-control laydate" value="<?=$_GET['start']??''?>" name="start" autocomplete="off">
@@ -51,9 +51,9 @@
           <table class="table table-bordered table-hover table-vertical">
             <thead>
             <tr>
-              <th>任务ID</th>
-              <th>任务名称</th>
-              <th>记录时间</th>
+              <th class="col-2">任务ID</th>
+              <th class="col-3">任务名称</th>
+              <th class="col-2">记录时间</th>
               <th>执行结果</th>
             </tr>
             </thead>
